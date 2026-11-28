@@ -5,7 +5,7 @@ import { getArticleDetailsData } from '@/entities/Article';
 import { AppLink } from '@/shared/ui/AppLink/AppLink';
 import { classNames } from '@/shared/lib/classNames/classNames';
 import { Button, ButtonTheme } from '@/shared/ui/Button/Button';
-import { RouterPaths } from '@/shared/config/router/routerVars';
+import { RouterPaths } from '@/shared/const/router';
 
 import { getCanEditArticle } from '../../model/selectors/article/getCanEditArticle/getCanEditArticle';
 import cls from './ArticleDetailsPageHeader.module.scss';

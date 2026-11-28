@@ -6,7 +6,7 @@ import { HStack, VStack } from "@/shared/ui/Stack";
 import { AppLink } from "@/shared/ui/AppLink/AppLink";
 import { Skeleton } from "@/shared/ui/Skeleton/Skeleton";
 import { Card } from "@/shared/ui/Card/Card";
-import { RouterPaths } from "@/shared/config/router/routerVars";
+import { RouterPaths } from '@/shared/const/router';
 import { classNames } from "@/shared/lib/classNames/classNames";
 
 import { Article  } from "../../../model/types/Article";

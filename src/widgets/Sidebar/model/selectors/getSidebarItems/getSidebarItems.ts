@@ -1,6 +1,6 @@
 import { createSelector } from "@reduxjs/toolkit";
 import { getUserAuthData } from "@/entities/User";
-import { RouterPaths } from "@/shared/config/router/routerVars";
+import { RouterPaths } from '@/shared/const/router';
 import HomePageIcon from '@/shared/assets/icons/home-icon.svg';
 import AboutPageIcon from '@/shared/assets/icons/about-icon.svg';
 import ProfileIcon from '@/shared/assets/icons/profile-icon.svg';

@@ -12,7 +12,7 @@ import { useInitialEffect } from '@/shared/lib/hooks/useInitialEffect/useInitial
 import EyeIcon from '@/shared/assets/icons/eye-icon.svg';
 import CalendarIcon from '@/shared/assets/icons/calendar-icon.svg';
 import { AppLink } from '@/shared/ui/AppLink/AppLink';
-import { RouterPaths } from '@/shared/config/router/routerVars';
+import { RouterPaths } from '@/shared/const/router';
 
 import { getArticleDetailsData } from '../../model/selectors/getArticleDetailsData/getArticleDetailsData';
 import { getArticleDetailsError } from '../../model/selectors/getArticleDetailsError/getArticleDetailsError';

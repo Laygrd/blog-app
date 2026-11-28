@@ -8,7 +8,7 @@ import { Icon, IconTheme } from "@/shared/ui/Icon/Icon";
 import EyeIcon from '@/shared/assets/icons/eye-icon.svg';
 import { Skeleton } from "@/shared/ui/Skeleton/Skeleton";
 import { Avatar, AvatarTheme } from "@/shared/ui/Avatar/Avatar";
-import { RouterPaths } from "@/shared/config/router/routerVars";
+import { RouterPaths } from '@/shared/const/router';
 import { classNames } from "@/shared/lib/classNames/classNames";
 import { AppLink, AppLinkTheme } from "@/shared/ui/AppLink/AppLink";
 

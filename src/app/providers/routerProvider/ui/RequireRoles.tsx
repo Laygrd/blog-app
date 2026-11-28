@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useSelector } from "react-redux";
 import { Navigate, useLocation } from "react-router-dom";
 import { getUserRoles, UserRole } from "@/entities/User";
-import { RouterPaths } from "@/shared/config/router/routerVars";
+import { RouterPaths } from "@/shared/const/router";
 
 
 export interface RequireRolesProps {

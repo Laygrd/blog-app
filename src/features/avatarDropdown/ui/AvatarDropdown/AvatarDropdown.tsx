@@ -6,7 +6,7 @@ import { getUserAuthData, getUserIsAdmin, getUserIsManager, userActions } from '
 import { Dropdown } from '@/shared/ui/Popups';
 import { classNames } from '@/shared/lib/classNames/classNames';
 import { Avatar, AvatarTheme } from '@/shared/ui/Avatar/Avatar';
-import { RouterPaths } from '@/shared/config/router/routerVars';
+import { RouterPaths } from '@/shared/const/router';
 import { useAppDispatch } from '@/shared/lib/hooks/useAppDispatch/useAppDispatch';
 
 

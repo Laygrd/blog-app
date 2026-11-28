@@ -11,7 +11,7 @@ import { getUserAuthData } from "@/entities/User";
 import { HStack } from "@/shared/ui/Stack";
 import { Button, ButtonTheme } from "@/shared/ui/Button/Button";
 import { classNames } from "@/shared/lib/classNames/classNames";
-import { RouterPaths } from "@/shared/config/router/routerVars";
+import { RouterPaths } from "@/shared/const/router";
 import { Text, TextSize, TextTheme } from "@/shared/ui/Text/Text";
 import { AppLink, AppLinkTheme } from "@/shared/ui/AppLink/AppLink";
 import cls from "./Navbar.module.scss";
