@@ -1,8 +1,9 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
-import { Theme } from '@/app/providers/ThemeProvider';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
+import { Theme } from '@/shared/const/theme';
 import TestIcon from '@/shared/assets/tests/edit-tests-icon.svg';
+import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 import { Icon } from './Icon';
+
 
 export default {
     title: 'shared/Icon',

@@ -1,11 +1,6 @@
 import { createContext } from "react";
+import { Theme } from "../../const/theme";
 
-
-export enum Theme {
-    LIGHT = 'light',
-    DARK = 'dark',
-    GREEN = 'green',
-};
 
 export interface ThemeContextProps {
     theme?: Theme;
@@ -13,5 +8,5 @@ export interface ThemeContextProps {
 }
 
 export const ThemeContext = createContext<ThemeContextProps>({});
-export const LOCAL_STORAGE_THEME_KEY = 'theme';
+
 

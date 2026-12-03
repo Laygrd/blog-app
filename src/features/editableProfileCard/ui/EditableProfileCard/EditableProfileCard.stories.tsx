@@ -1,12 +1,12 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 
-import { EditableProfileCard } from './EditableProfileCard';
-import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import type { ProfileSchema } from '../../model/types/EditableProfileCardSchema';
 import { Country } from '@/entities/Country';
 import { Currency } from '@/entities/Currency';
 import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/app/providers/ThemeProvider';
+import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
+import { Theme } from '@/shared/const/theme';
+import { EditableProfileCard } from './EditableProfileCard';
+import type { ProfileSchema } from '../../model/types/EditableProfileCardSchema';
 
 
 export default {

@@ -6,7 +6,7 @@ import AvatarDefault from '@/shared/assets/tests/avatar_default.jpg';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
 import { ContainerDecorator } from '@/shared/config/storybook/decorators/ContainerDecorator';
 import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/app/providers/ThemeProvider';
+import { Theme } from '@/shared/const/theme';
 
 
 export default {

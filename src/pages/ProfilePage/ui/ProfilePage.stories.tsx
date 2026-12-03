@@ -1,11 +1,11 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
-import { Theme } from '@/app/providers/ThemeProvider';
 import { ValidateProfileDataError } from '@/features/editableProfileCard/testing';
 
 import type { Profile } from '@/entities/Profile/testing';
 import { Country } from '@/entities/Country/testing';
 import { Currency } from '@/entities/Currency/testing';
 
+import { Theme } from '@/shared/const/theme';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
 import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 import avatar from '@/shared/assets/tests/avatar_default.jpg';

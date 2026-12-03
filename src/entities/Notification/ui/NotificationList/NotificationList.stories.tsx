@@ -1,11 +1,11 @@
+import withMock from 'storybook-addon-mock';
 import type { ComponentStory, ComponentMeta } from '@storybook/react';
+
+import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
+import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
+import { Theme } from '@/shared/const/theme';
 import { NotificationList } from './NotificationList';
 import type { Notification } from '../../model/types/notification';
-import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import withMock from 'storybook-addon-mock';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/app/providers/ThemeProvider';
-
 
 export default {
     title: 'entities/Notification/NotificationList',

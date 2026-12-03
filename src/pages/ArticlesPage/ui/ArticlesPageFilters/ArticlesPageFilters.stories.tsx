@@ -1,9 +1,10 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
-import { ArticlesPageFilters } from './ArticlesPageFilters';
 import { Article, ArticleListView, ArticleSortField, ArticleType } from '@/entities/Article';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
 import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/app/providers/ThemeProvider';
+import { Theme } from '@/shared/const/theme';
+import { ArticlesPageFilters } from './ArticlesPageFilters';
+
 
 const article = {
     "id": "1",

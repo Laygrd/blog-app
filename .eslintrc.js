@@ -67,6 +67,9 @@ module.exports = {
         'laygrd-plugin/public-api-imports': ['error',
             { alias: '@', testFilesPatterns: ['**/*.test.*', '**/*.stories.*', '**/StoreDecorator.tsx'] }
         ],
+        'laygrd-plugin/layer-imports': ['error',
+            { alias: '@', ignoreImportPatterns: ['**/StoreProvider', '**/testing'] }
+        ],
     },
     globals: {
         __IS_DEV__: true,
