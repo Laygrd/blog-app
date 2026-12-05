@@ -9,11 +9,11 @@ import { AvatarDropdown } from "@/features/avatarDropdown";
 import { getUserAuthData } from "@/entities/User";
 
 import { HStack } from "@/shared/ui/Stack";
-import { Button, ButtonTheme } from "@/shared/ui/Button/Button";
+import { Button, ButtonTheme } from "@/shared/ui/Button";
 import { classNames } from "@/shared/lib/classNames/classNames";
 import { RouterPaths } from "@/shared/const/router";
-import { Text, TextSize, TextTheme } from "@/shared/ui/Text/Text";
-import { AppLink, AppLinkTheme } from "@/shared/ui/AppLink/AppLink";
+import { Text, TextSize, TextTheme } from "@/shared/ui/Text";
+import { AppLink, AppLinkTheme } from "@/shared/ui/AppLink";
 import cls from "./Navbar.module.scss";
 
 

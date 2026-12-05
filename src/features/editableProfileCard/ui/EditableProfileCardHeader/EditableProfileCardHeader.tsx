@@ -5,11 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { getUserAuthData } from '@/entities/User';
 
 import { HStack } from '@/shared/ui/Stack';
-import { Text } from '@/shared/ui/Text/Text';
-import { Icon, IconTheme } from '@/shared/ui/Icon/Icon';
-import { Skeleton } from '@/shared/ui/Skeleton/Skeleton';
+import { Text } from '@/shared/ui/Text';
+import { Icon, IconTheme } from '@/shared/ui/Icon';
+import { Skeleton } from '@/shared/ui/Skeleton';
 import SaveIcon from '@/shared/assets/icons/save-icon.svg';
-import { Button, ButtonTheme } from '@/shared/ui/Button/Button';
+import { Button, ButtonTheme } from '@/shared/ui/Button';
 import EditIcon from '@/shared/assets/icons/edit-line-icon.svg';
 import CancelIcon from '@/shared/assets/icons/cancel-icon.svg';
 import { classNames } from '@/shared/lib/classNames/classNames';

@@ -1,7 +1,6 @@
 import { Story } from "@storybook/react";
 import { StateSchema, StoreProvider } from "@/app/providers/StoreProvider";
 
-
 import { loginReducer } from "@/features/AuthByUsername/testing";
 import { articlesPageReducer } from "@/pages/ArticlesPage/testing";
 import { articleDetailsReducer } from "@/entities/Article/testing";

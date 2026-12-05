@@ -1,7 +1,7 @@
 import { classNames } from '@/shared/lib/classNames/classNames';
-import { Avatar, AvatarTheme } from '@/shared/ui/Avatar/Avatar';
-import { Text, TextSize } from '@/shared/ui/Text/Text';
-import { AppLink } from '@/shared/ui/AppLink/AppLink';
+import { Avatar, AvatarTheme } from '@/shared/ui/Avatar';
+import { Text, TextSize } from '@/shared/ui/Text';
+import { AppLink } from '@/shared/ui/AppLink';
 import { HStack, VStack } from '@/shared/ui/Stack';
 import { RouterPaths } from '@/shared/const/router';
 import { CommentCardSkeleton } from './CommentCardSkeleton';

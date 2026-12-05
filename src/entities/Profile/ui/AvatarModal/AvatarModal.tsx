@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { Modal, ModalProps } from "@/shared/ui/Modal/Modal";
-import { Loader } from "@/shared/ui/Loader/Loader";
+import { Modal, ModalProps } from "@/shared/ui/Modal";
+import { Loader } from "@/shared/ui/Loader";
 import { classNames } from "@/shared/lib/classNames/classNames";
 import { AvatarFormAsync } from "../AvatarForm/AvatarForm.async";
 import cls from "./AvatarModal.module.scss";

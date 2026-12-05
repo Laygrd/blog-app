@@ -6,7 +6,7 @@ import { Page } from "@/widgets/Page";
 import { ProfileRating } from "@/features/profileRating";
 import { EditableProfileCard } from "@/features/editableProfileCard";
 import { VStack } from "@/shared/ui/Stack";
-import { Text, TextTheme } from "@/shared/ui/Text/Text";
+import { Text, TextTheme } from "@/shared/ui/Text";
 import cls from './ProfilePage.module.scss';
 
 
