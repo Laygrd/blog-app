@@ -1,6 +1,6 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 import { StarRating } from './StarRating';
-import { ContainerDecorator } from '@/shared/config/storybook/decorators/ContainerDecorator';
+
 
 export default {
     title: 'shared/StarRating',
