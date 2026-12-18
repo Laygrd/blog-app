@@ -61,9 +61,9 @@ npm run start / npm run start:vite - запуск проекта в dev-режи
 
 ## Архитектура проекта
 
-Проект написан в соответствии с методологией Feature Sliced Design (FSD)
+Проект написан в соответствии с методологией Feature Sliced Design (FSD).
 
-[Документация FSD](https://feature-sliced.design/)
+[Документация FSD](https://feature-sliced.design/).
 
 ## Структура проекта
 
@@ -126,7 +126,7 @@ npm run start / npm run start:vite - запуск проекта в dev-режи
 - Скриншотные тесты с `loki` - `npm run test:ui` (Предварительно запусти Docker + Storybook)
 - E2E-тесты с `Cypress` - `npm run test:e2e`
 
-[Подробнее о тестах](/docs/tests.md)
+[Подробнее о тестах на данном проекте](/docs/ru/tests.md).
 
 ## Линтинг
 
@@ -139,4 +139,10 @@ npm run start / npm run start:vite - запуск проекта в dev-режи
 - `public-api-imports`: разрешает импорт из других модулей только через Public API. Реализован автофикс
 - `layer-imports`: проверяет корректность использования слоёв с точки зрения FSD - Вышележащие слои нельхя импортировать в нижележащие
 
-[Подробнее о запуске линтеров](#линтеры)
+[Подробнее о запуске линтеров](#линтеры).
+
+## Storybook
+
+На проекте реализована витрина компонентов [Storybook](https://storybook.js.org/).
+
+[Подробнее о Storybook на данном проекте](./docs/ru/storybook.md).
