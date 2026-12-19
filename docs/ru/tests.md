@@ -1,293 +1,98 @@
 # Тестирование
 
-Как уже было описано в [README](../../README.md), в проекте используется 4 вида тестов:
-- Классические Unit-тесты на `jest` - `npm run test:unit`
-- Тесты на компоненты с `React Testing Library` - `npm run test:unit`
-- Скриншотные тесты с `loki` - `npm run test:ui` (Предварительно запусти Docker + Storybook)
-- E2E-тесты с `Cypress` - `npm run test:e2e`
+Модульные тесты проверяют логику приложения, компонентные — поведение интерфейса при действиях пользователя. Обе группы выполняются в Jest. Скриншотные тесты сравнивают внешний вид компонентов в [Storybook](storybook.md) с эталонными снимками.
 
----
+## Модульные тесты
 
-## Unit-тесты
+Тесты селекторов проверяют чтение данных из Redux, а тесты редьюсеров — изменение состояния при обработке действий. Например, [тесты ленты статей](../../src/pages/ArticlesPage/model/slice/articlesPageSlice.test.ts) охватывают смену режима отображения, восстановление настроек из `localStorage` и переход в состояние загрузки.
 
-Unit-тесты на проекте реализованы с помощью [**Jest**](https://jestjs.io/). 
-Конфигурация **Jest** расположена по пути [config/jest](../../config/jest/).
+Для асинхронных операций Redux Toolkit класс [TestAsyncThunk](../../src/shared/lib/tests/TestAsyncThunk/TestAsyncThunk.ts) подменяет `dispatch`, `getState`, `navigate` и клиент Axios. Метод `callThunk` выполняет операцию с этими зависимостями и возвращает итоговое действие Redux.
 
-Импорт тестовых данных из Testing Public API может осуществляться только в тестовые файлы, на соблюдение указанного правила настроен линтер (`laygrd-plugin/public-api-imports`)
+[Тесты входа в систему](../../src/features/AuthByUsername/model/services/loginByUsername.test.ts) охватывают два варианта ответа API.
 
-### Файлы с тестами
+| Ответ API | Ожидаемый результат |
+| --- | --- |
+| Данные пользователя | Операция получает статус `fulfilled`, возвращает данные пользователя и передаёт в `dispatch` действие `setAuthData` |
+| Статус 403 без данных пользователя | Операция получает статус `rejected` и возвращает ключ сообщения `LoginForm.errors.invalidCreds` |
 
-Файлы с тестами ищутся по регулярному выражению `'<rootDir>src/**/*(*.)@(spec|test).[tj]s?(x)'`, 
-т.е достаточно добавить `'.test.'` или `'.spec.'` в названии файла.
-
-### Маппинг не JS/TS-кода и ассетов
-
-Используется следующий маппинг:
-
-- `scss\css - файлы`: библиотека `identity-object-proxy`
-- `svg` - кастомный [компонент-заглушка](../../config/jest/jestEmptyComponent.tsx)
-
-### Переменные окружения для тестовой среды
-
-- `__IS_DEV__`: `true`
-- `__API__`: `''`
-- `__PROJECT__`: `'jest'`
-
-### Тестирование Async-thunk (redux-toolkit)
-
-Для тестирования redux async-thunk`ов используется кастомный класс-хелпер **[TestAsyncThunk](../../src/shared/lib/tests/TestAsyncThunk/TestAsyncThunk.ts)**
-
-Данный класс инкапсулирует в себе и предоставляет всё необходимое для тестирования: dispatch, getState, инстанс api и др. 
-Указанные зависимости не нужно вручную тянуть в каждый тест заново. 
-Подробнее о списке предоставляемых классом объектах можно ознакомиться в коде класса. 
-
-В качестве примера использования рассмотрим классический **redux async thunk**:
-
-[loginByUsername.ts](../../src/features/AuthByUsername/model/services/loginByUsername.ts)
+В сценарии успешного входа `thunk.api.post` возвращает подготовленные данные. Тест проверяет вызов `setAuthData` через `dispatch` и результат операции.
 
 ```ts
-export const loginByUsername = createAsyncThunk<
-    User,
-    LoginByUsernameProps,
-    ThunkAPIOptions<string>
->(
-    'login/loginByUsername',
-    async (authData, ThunkAPI) => {
-        const { extra, dispatch, rejectWithValue} = ThunkAPI;
+test('success login', async () => {
+    const userData = { username: 'user', id: '1' };
+    const thunk = new TestAsyncThunk(loginByUsername);
+    thunk.api.post.mockReturnValue(Promise.resolve({ data: userData }));
 
-        try {
-            const response = await extra.api?.post<User>('/login', authData);
-            if (!response?.data) {
-                throw new Error()
-            };
+    const result = await thunk.callThunk({ username: 'user', password: 'qwerty' });
 
-            const stringifiedData = JSON.stringify(response.data);
-
-            localStorage.setItem(USER_LOCALSTORAGE_KEY, stringifiedData);
-            dispatch(userActions.setAuthData(response.data));
-
-            return response.data;
-        } catch (error) {
-            console.log(error);
-            return rejectWithValue('LoginForm.errors.invalidCreds');
-        }
-    }
-)
+    expect(thunk.dispatch).toHaveBeenCalledWith(userActions.setAuthData(userData));
+    expect(thunk.dispatch).toHaveBeenCalledTimes(3);
+    expect(thunk.api.post).toHaveBeenCalled();
+    expect(result.meta.requestStatus).toBe('fulfilled');
+    expect(result.payload).toEqual(userData);
+});
 ```
 
-Как можно заметить, в коде используется `dispatch`, есть обращение к инстансу api:
+## Компонентные тесты
 
-```ts
-...
-const { extra, dispatch, rejectWithValue} = ThunkAPI;
-...
-const response = await extra.api?.post<User>('/login', authData);
-...
-dispatch(userActions.setAuthData(response.data));
-...
-```
+React Testing Library отображает компоненты в среде `jsdom`. В [тестах Button](../../src/shared/ui/Button/Button.test.tsx) функция `render` создаёт кнопку, а проверки по тексту и CSS-классу подтверждают наличие элемента и применение выбранного стиля.
 
-С точки зрения тестирования данного метода, всё вышеперечисленное - внешние зависимости, при каждом новом тесте, их придется заново импортировать и мокать, код тестов нагромождается.
+Для компонентов, зависящих от маршрутизации, Redux и переводов, [componentRender](../../src/shared/lib/tests/componentRender/componentRender.tsx) подключает `MemoryRouter`, `StoreProvider` и `I18nextProvider`. Параметры `route`, `initialState` и `asyncReducers` определяют начальный маршрут, состояние и набор дополнительных редьюсеров.
 
-Теперь рассмотрим тест  использованием нашего кастомного класса:
-
-[loginByUsername.test.ts](../../src/features/AuthByUsername/model/services/loginByUsername.test.ts)
-
-```ts
-describe('loginByUsername.test', () => {
-    // mock dispatch and getState for action on each test case
-    let dispatch: Dispatch;
-    let getState: () => StateSchema;
-
-    beforeEach(() => {
-        dispatch = jest.fn();
-        getState = jest.fn()
-
-    });
-
-    test('success login', async () => {
-        const userData = {username: 'user', id: '1'};
-       
-        const thunk = new TestAsyncThunk(loginByUsername);                              // <-- создание хелпера
-        thunk.api.post.mockReturnValue(Promise.resolve({data: userData}));              // <-- мокаем вызов api
-        const result = await thunk.callThunk({username: 'user', password: 'qwerty'})    // <-- вызов самого async thunk
-
-        expect(thunk.dispatch).toHaveBeenCalledWith(userActions.setAuthData(userData))  // <--|
-        expect(thunk.dispatch).toHaveBeenCalledTimes(3);                                //    | данные из моков
-        expect( thunk.api.post).toHaveBeenCalled();                                     // <--|
-        expect(result.meta.requestStatus).toBe('fulfilled');
-        expect(result.payload).toEqual(userData);
-    });
-})
-```
-
----
-
-## Тесты на компоненты
-
-Тесты на компоненты так же построены поверх **Jest** с использованием `React Testing Library`.
-
-Примеры тестов на компоненты:
-
-[Button.test.tsx](../../src/shared/ui/Button/Button.test.tsx)
+В [тестах редактирования профиля](../../src/features/editableProfileCard/ui/EditableProfileCard/EditableProfileCard.test.tsx) объект `options` содержит начальные данные пользователя и профиля, а также редьюсер профиля. Переход в режим редактирования проверяется по появлению кнопки отмены после нажатия на кнопку редактирования.
 
 ```tsx
-describe('shared/Button', () => {
-    test('default render', () => {
+test('readonly mode should toggle to edit mode', async () => {
+    componentRender(<EditableProfileCard id={'1'} />, options);
+    await userEvent.click(screen.getByTestId('EditableProfileCardHeader.EditBtn'));
 
-        render(<Button>test</Button>);
-        expect(screen.getByText('test')).toBeInTheDocument();
-    });
-    test('render with theme', () => {
-
-        render(<Button theme={ButtonTheme.CLEAR}>test</Button>);
-        expect(screen.getByText('test')).toHaveClass('clear');
-        screen.debug()
-    });
-})
+    expect(screen.getByTestId('EditableProfileCardHeader.CancelBtn')).toBeInTheDocument();
+});
 ```
 
-Для имитации действий пользователя (нажатия, ввод) используется `userEvent` из `@testing-library/user-event`:
+Остальные тесты проверяют, что отмена редактирования восстанавливает исходные значения, пустое имя вызывает ошибку валидации, а сохранение корректных данных приводит к вызову `$api.put`.
 
-[EditableProfileCard.test.tsx](../../src/features/editableProfileCard/ui/EditableProfileCard/EditableProfileCard.test.tsx)
+## Окружение Jest
 
-```tsx
-const profile: Profile = {
-    id: '1',
-    username: 'admin123',
-    firstname: 'admin',
-    lastname: 'admin',
-    age: 20,
-    city: 'somecity',
-    country: Country.Not_set,
-    currency: Currency.Not_set,
-};
+[Конфигурация Jest](../../config/jest/jest.config.ts) охватывает файлы с суффиксом `.test` или `.spec` и расширением `.ts`, `.tsx`, `.js` или `.jsx` в каталоге `src/`.
 
-const options: { initialState: DeepPartial<StateSchema>, asyncReducers: DeepPartial<ReducersMapObject<StateSchema>>} = {
-    initialState: {
-        profile: {
-            isLoading: false,
-            readonly: true,
-            data: profile,
-            form: profile,
-            error: undefined,
-            validateErrors: [],
-        },
-        user: {
-            authData: {
-                id: '1',
-                username: 'admin'
-            }
-        }
-    },
-    asyncReducers: {
-        profile: profileReducer
-    }
-}
+- Псевдоним `@/` соответствует каталогу `src/`. Импорты CSS и SCSS обрабатывает `identity-obj-proxy`, а SVG заменяет [компонент-заглушка](../../config/jest/jestEmptyComponent.tsx).
+- В тестовой среде заданы `__IS_DEV__ = true`, `__API__ = ''` и `__PROJECT__ = 'jest'`. При таком значении `__PROJECT__` хук [useInitialEffect](../../src/shared/lib/hooks/useInitialEffect/useInitialEffect.ts) пропускает начальные эффекты компонентов.
+- [Правило ESLint `laygrd-plugin/public-api-imports`](../../.eslintrc.js) разрешает импорт из тестового API слайса (`/testing`) в файлах `*.test.*`, `*.stories.*` и `StoreDecorator.tsx`. Файлы `*.spec.*` в этот список не входят.
 
-describe('features/EditableProfileCard', () => {
-    test('default render', () => {
-        componentRender(<EditableProfileCard id={'1'}/>, options )
-        expect(screen.getByTestId('EditableProfileCard')).toBeInTheDocument();
-    });
-
-    test('readonly mode should toggle to edit mode', async () => {
-        componentRender(<EditableProfileCard id={'1'}/>, options )
-        await userEvent.click(screen.getByTestId('EditableProfileCardHeader.EditBtn'));
-        
-        expect(screen.getByTestId('EditableProfileCardHeader.CancelBtn')).toBeInTheDocument()
-    });
-
-    test('cancel btn should reset form data equal to data', async () => {
-        componentRender(<EditableProfileCard id={'1'}/>, options )
-        await userEvent.click(screen.getByTestId('EditableProfileCardHeader.EditBtn'));
-        
-        await userEvent.clear(screen.getByTestId('ProfileCard.firstname'));
-        await userEvent.clear(screen.getByTestId('ProfileCard.lastname'));
-
-        await userEvent.type(screen.getByTestId('ProfileCard.firstname'), 'user');
-        await userEvent.type(screen.getByTestId('ProfileCard.lastname'), 'user');
-
-        expect(screen.getByTestId('ProfileCard.firstname')).toHaveValue('user')
-        expect(screen.getByTestId('ProfileCard.lastname')).toHaveValue('user')
-
-        await userEvent.click(screen.getByTestId('EditableProfileCardHeader.CancelBtn'));
-
-        expect(screen.getByTestId('ProfileCard.firstname')).toHaveValue('admin')
-        expect(screen.getByTestId('ProfileCard.lastname')).toHaveValue('admin')
-    });
-
-    test('validation shoud reject incorrect firstname data', async () => {
-        componentRender(<EditableProfileCard id={'1'}/>, options )
-        await userEvent.click(screen.getByTestId('EditableProfileCardHeader.EditBtn'));
-        
-        await userEvent.clear(screen.getByTestId('ProfileCard.firstname'));
-
-        expect(screen.getByTestId('ProfileCard.firstname')).toHaveValue('')
-
-        await userEvent.click(screen.getByTestId('EditableProfileCardHeader.SaveBtn'));
-
-        expect(
-            screen.getByTestId('EditableProfileCard.ErrorMessageBlock.Paragraph')
-        ).toBeInTheDocument();
-        expect(
-            screen.getByTestId('EditableProfileCard.ErrorMessageBlock.Paragraph')
-        ).toHaveTextContent('errors.INCORRECT_USER_DATA');
-    });
-
-    test('save btn with correct data should pass through validation and call $api PUT method', async () => {
-        const mockedPutRequest = jest.spyOn($api, 'put');
-
-        componentRender(<EditableProfileCard id={'1'}/>, options )
-
-        await userEvent.click(screen.getByTestId('EditableProfileCardHeader.EditBtn'));
-        await userEvent.clear(screen.getByTestId('ProfileCard.firstname'));
-        await userEvent.type(screen.getByTestId('ProfileCard.firstname'), 'user');
-
-        expect(screen.getByTestId('ProfileCard.firstname')).toHaveValue('user')
-
-        await userEvent.click(screen.getByTestId('EditableProfileCardHeader.SaveBtn'));
-
-        expect(mockedPutRequest).toHaveBeenCalled();
-        
-    });
-})
-```
-
----
+Скрипт `test:unit` объединяет модульные и компонентные тесты. Результаты выводятся в терминал и сохраняются в `reports/unit/report.html`.
 
 ## Скриншотные тесты
 
-Скриншотные тесты необходимы для проверки, что осознанные изменения в стилях или вёрстке приложения не приведут к неожиданным изменениям в других участках UI.
+Скрипт `test:ui` запускает Loki. Для создания снимков Loki открывает истории с [локального сервера Storybook](http://localhost:6006) в браузере Chrome внутри контейнера Docker. В разделе `loki.configurations` файла [package.json](../../package.json) заданы два режима отображения — окно 1366 × 768 и эмуляция iPhone 7.
 
-В качестве инструмента для скриншотного тестирования используется библиотека **[loki](https://loki.js.org/)**
-
-Конфигурация **loki** расположена прямо в package.json, в блоке с одноименным названием.
-Для прогона скриншотных тестов необходимо предварительно запустить **storybook**.
-
-Рабочая директория **loki**: [.loki/](../../.loki).
-В папке `reference/` находится актаульное состояние всех компонентов и их состояний.
-В папке `difference/` находятся результаты неуспешных проверок.
-
-Для более удобной работы настроен скрипт генерации **html-отчета** о неуспешных проверках после прогона:
-
-```bash
-npm run test:ui:report
+```json
+{
+    "chrome.laptop": {
+        "target": "chrome.docker",
+        "width": 1366,
+        "height": 768,
+        "deviceScaleFactor": 1,
+        "mobile": false
+    },
+    "chrome.iphone7": {
+        "target": "chrome.docker",
+        "preset": "iPhone 7"
+    }
+}
 ```
 
-Отчет генерируется в рабочей директории **loki**.
+Loki сравнивает текущие снимки из `.loki/current/` с [эталонами](../../.loki/reference/). Изображения с различиями сохраняются в `.loki/difference/`. [Скрипт подготовки отчёта](../../scripts/generate-visual-json-report/generate-visual-json-report.js) формирует список расхождений по содержимому этого каталога.
 
-Если найденные во время прогона изменения в вёрстке и стилях вас устраивают (тесты падают на любое изменение, даже осознанное),
-необходимо пометить найденные кейсы как валидные: 
+| Скрипт npm | Результат |
+| --- | --- |
+| `test:ui:json` | Список расхождений и пути к изображениям в `.loki/report.json` |
+| `test:ui:html` | HTML-отчёт `.loki/report.html` на основе JSON |
+| `test:ui:report` | Последовательное формирование обоих отчётов |
+| `test:ui:ok` | Обновление эталонных снимков по результатам последней проверки |
 
-```bash
-npm run test:ui:ok
-```
+## GitHub Actions
 
-После этого потребуется запустить прогон скриншотных тестов повторно.
+[Рабочий процесс GitHub Actions](../../.github/workflows/main.yml) использует Node.js 17.4.0. В него входят сборка приложения для публикации, проверки ESLint и Stylelint, тесты Jest и статическая сборка Storybook.
 
----
-
-## E2E-тесты
-
-Скоро тут появится новая информация)
+Шаг скриншотного тестирования отключён. Скрипт `test:ui:ci` рассчитан на готовую сборку `storybook-static/` и требует эталонных снимков. Указанный в скрипте файл `loki.config.js` отсутствует в репозитории.

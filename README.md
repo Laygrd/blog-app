@@ -1,148 +1,54 @@
-## Запуск проекта
+# Blog App
 
-```bash
+[Russian version](docs/ru/README.md)
 
-nvm use 17.4.0 - рекомендованния версия node
-npm install - устанавливаем зависимости (если возникают ошибки, то --force)
-npm run start / npm run start:vite - запуск проекта в dev-режиме (frontend + mock backend. Сборка через webpack / vite)
-```
+Blog App is a React and TypeScript application for reading and discussing articles. The feed supports search, filtering, and sorting. Each article page includes a rating widget, recommendations, and comments. The application uses i18next to provide the interface in [Russian and English](public/locales/).
 
+## Architecture
 
-## Скрипты
+The codebase follows [Feature-Sliced Design](https://feature-sliced.design/). The article page uses all six layers.
 
-- `start:api` - Запуск мокового backend-сервера (json-server)
+| Layer | Responsibilities and implementation |
+| --- | --- |
+| [app](src/app/) | Application initialization, shared providers, and routing |
+| [pages](src/pages/) | [ArticleDetailsPage](src/pages/ArticleDetailsPage/ui/ArticleDetailsPage/ArticleDetailsPage.tsx) brings together the article content, rating widget, recommendations, and comments |
+| [widgets](src/widgets/) | Shared interface elements. `Page` provides the page container, while `Navbar` and `Sidebar` handle navigation |
+| [features](src/features/) | Individual features, including article ratings and recommendations |
+| [entities](src/entities/) | Domain models and components. The `Article` module defines article types and provides the `ArticleDetails` component |
+| [shared](src/shared/) | Reusable UI components, API clients, hooks, and utilities |
 
-#### Запуск проекта в dev-режиме (сборка через webpack)
+[ESLint rules](.eslintrc.js) from [eslint-plugin-laygrd-plugin](https://www.npmjs.com/package/eslint-plugin-laygrd-plugin) enforce relative imports within a slice (`fsd-relative-path`), restrict access to other slices to their public APIs (`public-api-imports`), and check the direction of dependencies between layers (`layer-imports`).
 
-- `start:front` - Запуск проекта на webpack dev server
-- `start` - Запуск проекта на webpack dev server + mock backend
+## Initialization and routing
 
-#### Запуск проекта в dev-режиме (сборка через vite)
+The [entry point](src/index.tsx) sets up React Router, the Redux store, an error boundary, and the theme provider. When [App](src/app/App.tsx) first renders, it dispatches an action to [restore user data](src/entities/User/model/slice/userSlice.ts) from `localStorage`. Once initialization is complete, `AppRouter` selects the page that matches the current URL.
 
-- `start:front:vite` - Запуск проекта на vite
-- `start:vite` - Запуск проекта на vite + mock backend
+The [route configuration](src/app/providers/routerProvider/config/routerConfig.tsx) defines access to each page. Users must sign in to view articles and profiles. The admin panel is available to users with the `ADMIN` or `MANAGER` role. When a user requests a protected page, the [router](src/app/providers/routerProvider/ui/AppRouter.tsx) redirects guests to the home page and users who lack the required role to the access denied page.
 
-#### Сборка проекта (через webpack)
+## State management and data fetching
 
-- `build:dev` - Сборка проекта в dev-режиме (не минимизирован)
-- `build:prod` - Сборка проекта в prod-режиме
+The [Redux Toolkit store](src/app/providers/StoreProvider/config/store.ts) holds user data, UI state, a counter, and the RTK Query cache. [DynamicReducerLoader](src/shared/lib/components/DynamicReducerLoader/DynamicReducerLoader.tsx) registers additional reducers as components mount. When the article page unmounts, the loader removes its `articleDetailsPage` reducer. The store retains the [feed](src/pages/ArticlesPage/ui/ArticlesPage/ArticlesPage.tsx) state while the user reads an article. When the user returns, the [list](src/pages/ArticlesPage/ui/ArticlesInfiniteList/ArticlesInfiniteList.tsx) reuses the loaded articles and the index of the last article opened.
 
-#### Анализ размера бандла
+- On first load, the [feed](src/pages/ArticlesPage/model/services/initArticlesPage/initArticlesPage.ts) reads search, filter, and sort parameters from the URL and the display mode from `localStorage`. [fetchArticles](src/pages/ArticlesPage/model/services/fetchArticles/fetchArticles.ts) retrieves articles through Axios and writes the filter parameters to the URL.
+- The [recommendations list](src/features/articleRecommendationsList/api/articleRecommendationsApi.ts) uses RTK Query to request three recommendations on the article page. Redux caches the result.
 
-- `analyze:dev` - Анализ размера бандла в dev-режиме
-- `analyze:prod`- Анализ размера бандла в prod-режиме
+## Development environment and builds
 
-#### Линтеры
+The [local API](json-server/index.js) runs on JSON Server at [localhost:8000](http://localhost:8000). It stores data in `json-server/db.json` and simulates 800 ms of network latency. The `POST /login` handler checks the username and password. For other resources, the server checks for the presence of the `Authorization` header.
 
-- `lint:ts` - Проверка .ts-файлов линтером
-- `lint:ts:fix` - Исправление .ts-файлов линтером
-- `lint:scss` - Проверка .scss-файлов style линтером
-- `lint:scss:fix` - Исправление .scss-файлов style линтером
+For local development, [npm scripts](package.json) start the client with [Webpack](webpack.config.ts) at [localhost:3000](http://localhost:3000) or with [Vite](vite.config.ts). Both use the same local API. Webpack produces the development and production builds.
 
-#### Storybook
+| npm scripts | Purpose |
+| --- | --- |
+| `start`, `start:vite` | Run the client and local API in separate processes |
+| `start:front`, `start:front:vite`, `start:api` | Run the client or API independently |
+| `build:dev`, `build:prod` | Build the application in `build/` |
+| `analyze:dev`, `analyze:prod` | Analyze module sizes in the bundle |
+| `lint:ts`, `lint:scss` | Run ESLint and Stylelint checks, which also run in the [pre-commit hook](.husky/pre-commit) |
+| `lint:ts:fix`, `lint:scss:fix` | Apply automatic fixes from ESLint and Stylelint |
+| `generate:slice` | Generate a slice from [templates](scripts/createSlice/) |
 
-- `storybook` - Запуск сторибука
-- `storybook:build` - Сборка сторибука
+## Documentation
 
-#### Тесты
-
-- `test:unit` - Запуск unit-тестов (jest + rtl)
-- `test:ui` - Запуск скриншотных тестов (предварительно необходимо запустить storybook + docker)
-- `test:ui:ok` - Подтверждение найденных скриншотными тестами изменений как валидных
-- `test:ui:ci` - Скрипт для запуска скриншотных тестов в CI-пайплайне
-- `test:ui:json` - Генерация данных для отчета о скриншотных тестах
-- `test:ui:html` - Генерация HTML-страницы для отчета о скриншотных тестах
-- `test:ui:report` - Генерация отчета о скришотных тестах (test:ui:json + test:ui:html)
-
-#### Кастомные скрипты
-
-- `generate:slice` - Генерация FSD слайса (npm run generate:slice <слой> <название_слайса>)
-
-
-## Архитектура проекта
-
-Проект написан в соответствии с методологией Feature Sliced Design (FSD).
-
-[Документация FSD](https://feature-sliced.design/).
-
-## Структура проекта
-
-Проект содержит следующие директории:
-
-`.fttemplates/` - Шаблоны для генерации директорий (нужны для расширения Folder Templates  v3.12.1 в VSCode)
-
-`.github/workflows/` - Конфигурация CI-пайплайна в github actions
-
-`.husky/` - Pre-commit хуки
-
-`.loki/` - Рабочая директория библиотеки для проведения скриншотных тестов loki:
-- `reference/`: Актуальное состояние UI-компонентов и вёрстки
-- `difference/`: Найденные в результате прогона скриншотных тестов расхождения с `reference/`
-
-`build/` - Актуальная сборка проекта
-
-`config/` - Конфигурация проекта:
-- `babel/`: Кастомные плагины для Babel
-- `build/`: Декомпозированная конфигурация Webpack для сборки проекта
-- `jest/`: Конфигурация Jest
-- `storybook/`: Конфигурация Storybook
-
-`json-server/` - Моковый backend:
-- `db.json`: Моковые данные
-- `index.js`: Кастомные настройки мокового сервера
-
-`docs/` - Документация проекта
-
-`public/` - index.html и переводы
-
-`reports/unit/` - Отчет о прогоне unit-тестов (генерируется после прогона)
-
-`scripts/` - Вспомогательные скрипты для улучшения качества и скорости разработки:
-- `createSlice`: Скрипт для автоматического создания fsd-слайса
-- `generate-visual-json-report`: Скрипт для генерации отчета о результатах скриншотного тестирования
-- `refactoring/`: Набор скриптов для автоматизированного рефакторинга (генерация publicApi, обновление импортов)
-
-`src/` - Основной код приложения:
-- `app/`: Корневой компонент приложения, глобальные настройки стилей и провайдеры
-- `pages/`: Страницы приложения
-- `widgets/`: Виджеты для внедрения фичей в приложение (по методологии идеальный сценарий - когда страницы приложения представляют собой простое перечисление фичей)
-- `features/`: Фичи приложения, бизнес-логика
-- `entities/`: Сущности приложения (Пользователь, Статья и т.д.), презентативные компоненты и типы
-- `shared/`: Переиспользуемый код, конфигурация, ui-кит и хелперы
-
-## Интернационализация
-
-Проект поддерживает 2 языка (англ. и рус.), интернационализация в проекте реализована с помощью i18-next.
-
-[Документация i18next](https://www.i18next.com/)
-
-Файлы с пепреводами расположены по пути [./public/locales](./public/locales/)
-
-## Тесты
-
-В проекте используется 4 вида тестов:
-- Классические Unit-тесты на `jest` - `npm run test:unit`
-- Тесты на компоненты с `React Testing Library` - `npm run test:unit`
-- Скриншотные тесты с `loki` - `npm run test:ui` (Предварительно запусти Docker + Storybook)
-- E2E-тесты с `Cypress` - `npm run test:e2e`
-
-[Подробнее о тестах на данном проекте](/docs/ru/tests.md).
-
-## Линтинг
-
-В проекте испольуется 2 вида линтеров: eslint для контроля качества .ts-кода и stylelint для .scss-файлов.
-
-Для контроля соблюдения ключевых архитектурных правил методологии [FSD](#архитектура-проекта) написан собственный eslint-плагин [`eslint-plugin-laygrd-plugin`](https://www.npmjs.com/package/eslint-plugin-laygrd-plugin).
-
-На текущий момент плагин реализует 3 правила:
-- `fsd-relative-path`: запрещает использовать абсолютные импорты в пределах одного модуля
-- `public-api-imports`: разрешает импорт из других модулей только через Public API. Реализован автофикс
-- `layer-imports`: проверяет корректность использования слоёв с точки зрения FSD - Вышележащие слои нельхя импортировать в нижележащие
-
-[Подробнее о запуске линтеров](#линтеры).
-
-## Storybook
-
-На проекте реализована витрина компонентов [Storybook](https://storybook.js.org/).
-
-[Подробнее о Storybook на данном проекте](./docs/ru/storybook.md).
+- [Storybook](docs/en/storybook.md) covers component states, decorators, and mock API responses.
+- [Testing](docs/en/tests.md) covers unit, component, and visual regression tests, reports, and GitHub Actions integration.
