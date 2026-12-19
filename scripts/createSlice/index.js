@@ -20,7 +20,7 @@ const createTemplate = require('./templates/createTemplate');
 const layer = process.argv[2];
 const sliceName = process.argv[3];
 
-const layers = ['features', 'entites', 'pages']
+const layers = ['features', 'entities', 'pages']
 
 if (!layer || !layers.includes(layer)) {
     throw new Error(`Specify layer name: '${layers.join('\' or \'')}'\n\n\tnpm run generate:slice <layer> <slice_name>\n`)

@@ -36,17 +36,41 @@ The [Redux Toolkit store](src/app/providers/StoreProvider/config/store.ts) holds
 
 The [local API](json-server/index.js) runs on JSON Server at [localhost:8000](http://localhost:8000). It stores data in `json-server/db.json` and simulates 800 ms of network latency. The `POST /login` handler checks the username and password. For other resources, the server checks for the presence of the `Authorization` header.
 
-For local development, [npm scripts](package.json) start the client with [Webpack](webpack.config.ts) at [localhost:3000](http://localhost:3000) or with [Vite](vite.config.ts). Both use the same local API. Webpack produces the development and production builds.
+Both [Webpack](webpack.config.ts) and [Vite](vite.config.ts) use the same local API during development. Webpack produces the development and production builds. Each [build](config/build/buildWebpackConfig.ts) cleans `build/` before writing the new files.
 
-| npm scripts | Purpose |
+## npm scripts
+
+[package.json](package.json) defines the scripts below. The command format is `npm run <script>`. The `start` script also has the shorthand `npm start`.
+
+| Script | Behavior and output |
 | --- | --- |
-| `start`, `start:vite` | Run the client and local API in separate processes |
-| `start:front`, `start:front:vite`, `start:api` | Run the client or API independently |
-| `build:dev`, `build:prod` | Build the application in `build/` |
-| `analyze:dev`, `analyze:prod` | Analyze module sizes in the bundle |
-| `lint:ts`, `lint:scss` | Run ESLint and Stylelint checks, which also run in the [pre-commit hook](.husky/pre-commit) |
-| `lint:ts:fix`, `lint:scss:fix` | Apply automatic fixes from ESLint and Stylelint |
-| `generate:slice` | Generate a slice from [templates](scripts/createSlice/) |
+| `start:api` | Starts JSON Server on port 8000 with the routes in `json-server/index.js` and data from `json-server/db.json`. |
+| `start:front` | Starts the Webpack development server at [localhost:3000](http://localhost:3000) with hot reloading. The browser error overlay is disabled. The API runs separately. |
+| `start:front:vite` | Starts only the Vite development server. The client sends API requests to `http://localhost:8000`. |
+| `start` | Uses `concurrently` to run `start:api` and `start:front` in parallel. |
+| `start:vite` | Uses `concurrently` to run `start:api` and `start:front:vite` in parallel. |
+| `build:dev` | Creates a development build with inline source maps and the local API URL. [Webpack](config/build/buildPlugins.ts) fails the build if it detects circular dependencies. |
+| `build:prod` | Creates an optimized production build with `https://blog-app-server-swart.vercel.app/` as the API URL. |
+| `analyze:dev` | Builds the development bundle and opens an interactive breakdown of module sizes in Webpack Bundle Analyzer. |
+| `analyze:prod` | Builds the production bundle and opens Webpack Bundle Analyzer to show module sizes after optimization. |
+| `lint:ts` | Checks `.ts` and `.tsx` files against the [ESLint rules](.eslintrc.js), including the import rules for FSD layers and slices. |
+| `lint:ts:fix` | Runs ESLint with `--fix`, writes automatic fixes to TypeScript files, and reports remaining issues. |
+| `lint:scss` | Checks `.scss` files against the project's [Stylelint rules](.stylelintrc.json). |
+| `lint:scss:fix` | Runs Stylelint with `--fix`, writes automatic fixes to SCSS files, and reports remaining issues. |
+| `storybook` | Serves the component catalog at [localhost:6006](http://localhost:6006) using the [Storybook configuration](config/storybook/). Loki uses this server for local tests. |
+| `storybook:build` | Generates a static copy of the component catalog in `storybook-static/` for use in CI. |
+| `test:unit` | Runs unit and component tests in `jsdom` using [Jest](config/jest/jest.config.ts). Prints results to the terminal and writes `reports/unit/report.html`. |
+| `test:ui` | Requires Docker and the local Storybook server. Loki captures screenshots in Chrome at 1366 × 768 and with iPhone 7 emulation, then compares them with [reference images](.loki/reference/). |
+| `test:ui:ok` | Approves the latest Loki screenshots as the new reference images. This changes the baseline for subsequent comparisons. |
+| `test:ui:ci` | Targets Chrome in Docker and requires a prebuilt `storybook-static/` directory and reference images. The script references a missing `loki.config.js` file. This step is disabled in [GitHub Actions](.github/workflows/main.yml). |
+| `test:ui:json` | The [report generator](scripts/generate-visual-json-report/generate-visual-json-report.js) reads `.loki/difference/` and writes the list of differences and image paths to `.loki/report.json`. |
+| `test:ui:html` | Uses `reg-cli` to turn an existing `.loki/report.json` into a visual comparison report at `.loki/report.html`. |
+| `test:ui:report` | Runs `test:ui:json` and, if it succeeds, `test:ui:html`. Both reports use the latest Loki results without rerunning the tests. |
+| `generate:slice` | Takes a layer and a slice name. The [generator](scripts/createSlice/index.js) creates a Redux model, a React component, SCSS styles, a Storybook story, and a public API in `src/<layer>/<name>/`. |
+
+The [pre-commit hook](.husky/pre-commit) runs `lint:ts` and `lint:scss` without applying automatic fixes.
+
+The slice generator accepts `features` and `pages`, as in `npm run generate:slice -- features articleSearch`.
 
 ## Documentation
 

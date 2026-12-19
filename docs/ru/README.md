@@ -34,17 +34,41 @@ Blog App — приложение на React и TypeScript для чтения �
 
 [Локальный API](../../json-server/index.js) работает на базе JSON Server по адресу [localhost:8000](http://localhost:8000). Данные хранятся в `json-server/db.json`. Сервер имитирует задержку сети в 800 мс. Обработчик `POST /login` проверяет имя пользователя и пароль. Для доступа к остальным ресурсам сервер проверяет наличие заголовка `Authorization`.
 
-Для локальной разработки [скрипты npm](../../package.json) запускают клиент через [Webpack](../../webpack.config.ts) на [localhost:3000](http://localhost:3000) или через [Vite](../../vite.config.ts). Оба варианта используют один локальный API. Сборки для разработки и публикации формирует Webpack.
+При разработке [Webpack](../../webpack.config.ts) и [Vite](../../vite.config.ts) используют один локальный API. Сборки для разработки и публикации формирует Webpack. При каждой [сборке](../../config/build/buildWebpackConfig.ts) Webpack очищает каталог `build/` перед записью новых файлов.
 
-| Скрипты npm | Назначение |
+## Скрипты npm
+
+В [package.json](../../package.json) определены все перечисленные ниже скрипты. Формат запуска — `npm run <скрипт>`. Для `start` также доступна сокращённая команда `npm start`.
+
+| Скрипт | Назначение и результат |
 | --- | --- |
-| `start`, `start:vite` | Клиент и локальный API в отдельных процессах |
-| `start:front`, `start:front:vite`, `start:api` | Независимый запуск клиента или API |
-| `build:dev`, `build:prod` | Сборка приложения в каталоге `build/` |
-| `analyze:dev`, `analyze:prod` | Анализ размера модулей в сборке |
-| `lint:ts`, `lint:scss` | Проверки ESLint и Stylelint, также подключённые к [хуку pre-commit](../../.husky/pre-commit) |
-| `lint:ts:fix`, `lint:scss:fix` | Автоматическое исправление замечаний ESLint и Stylelint |
-| `generate:slice` | Создание слайса по [шаблонам](../../scripts/createSlice/) |
+| `start:api` | Запускает JSON Server на порту 8000 с обработчиками из `json-server/index.js` и данными из `json-server/db.json`. |
+| `start:front` | Запускает сервер разработки Webpack на [localhost:3000](http://localhost:3000) с горячей заменой модулей. Показ ошибок поверх страницы отключён. API запускается отдельно. |
+| `start:front:vite` | Запускает только сервер разработки Vite. Клиент отправляет запросы к API на `http://localhost:8000`. |
+| `start` | Параллельно запускает `start:api` и `start:front` с помощью `concurrently`. |
+| `start:vite` | Параллельно запускает `start:api` и `start:front:vite` с помощью `concurrently`. |
+| `build:dev` | Создаёт сборку для разработки со встроенными картами исходного кода и адресом локального API. При обнаружении циклических зависимостей [Webpack](../../config/build/buildPlugins.ts) завершает сборку с ошибкой. |
+| `build:prod` | Создаёт оптимизированную сборку для публикации с адресом API `https://blog-app-server-swart.vercel.app/`. |
+| `analyze:dev` | Собирает приложение в режиме разработки и открывает интерактивную диаграмму размеров модулей в Webpack Bundle Analyzer. |
+| `analyze:prod` | Собирает приложение для публикации и открывает Webpack Bundle Analyzer с размерами модулей после оптимизации. |
+| `lint:ts` | Проверяет файлы `.ts` и `.tsx` по [правилам ESLint](../../.eslintrc.js), включая правила импорта между слоями и слайсами FSD. |
+| `lint:ts:fix` | Запускает ESLint с флагом `--fix`, записывает автоматические исправления в файлы TypeScript и выводит оставшиеся замечания. |
+| `lint:scss` | Проверяет файлы `.scss` по [правилам Stylelint](../../.stylelintrc.json), принятым в проекте. |
+| `lint:scss:fix` | Запускает Stylelint с флагом `--fix`, записывает автоматические исправления в файлы SCSS и выводит оставшиеся замечания. |
+| `storybook` | Запускает каталог компонентов на [localhost:6006](http://localhost:6006) с [настройками Storybook](../../config/storybook/). Loki обращается к этому серверу при локальном тестировании. |
+| `storybook:build` | Создаёт статическую версию каталога компонентов в `storybook-static/` для использования в CI. |
+| `test:unit` | Запускает модульные и компонентные тесты в среде `jsdom` с помощью [Jest](../../config/jest/jest.config.ts). Выводит результаты в терминал и сохраняет отчёт в `reports/unit/report.html`. |
+| `test:ui` | Требует запущенных Docker и локального сервера Storybook. Loki делает снимки в Chrome при разрешении 1366 × 768 и в режиме эмуляции iPhone 7, затем сравнивает их с [эталонами](../../.loki/reference/). |
+| `test:ui:ok` | Принимает снимки последнего запуска Loki за новые эталоны. При последующих проверках Loki сравнивает снимки с обновлёнными эталонами. |
+| `test:ui:ci` | Рассчитан на Chrome в Docker, готовую сборку `storybook-static/` и эталонные снимки. Указанный в скрипте файл `loki.config.js` отсутствует. В [GitHub Actions](../../.github/workflows/main.yml) этот шаг отключён. |
+| `test:ui:json` | [Генератор отчёта](../../scripts/generate-visual-json-report/generate-visual-json-report.js) читает содержимое `.loki/difference/` и записывает список расхождений и пути к изображениям в `.loki/report.json`. |
+| `test:ui:html` | С помощью `reg-cli` формирует отчёт `.loki/report.html` для сравнения снимков на основе готового файла `.loki/report.json`. |
+| `test:ui:report` | Выполняет `test:ui:json` и при успешном завершении запускает `test:ui:html`. Оба отчёта формируются по последним результатам Loki без повторного запуска тестов. |
+| `generate:slice` | Принимает название слоя и имя слайса. [Генератор](../../scripts/createSlice/index.js) создаёт в `src/<слой>/<имя>/` модель Redux, компонент React, стили SCSS, историю Storybook и публичный API. |
+
+[Хук pre-commit](../../.husky/pre-commit) запускает `lint:ts` и `lint:scss` без автоматического исправления файлов.
+
+Генератор слайсов поддерживает слои `features` и `pages`. Пример вызова — `npm run generate:slice -- features articleSearch`.
 
 ## Документация
 
