@@ -7,7 +7,7 @@ concurrency:
 
 on: 
     push:
-        branches: [ master, dev ]
+        branches: [ master, dev, ci/loki-diagnostics ]
     pull_request:
         branches: [ master, dev ]
     workflow_dispatch:
@@ -19,14 +19,6 @@ jobs:
         strategy:
             matrix:
                 node-version: [ 17.4.0 ]
-        # services:
-        #   docker:
-        #     image: docker:27-dind
-        #     options: >-
-        #       --privileged
-        #       --entrypoint /usr/local/bin/dockerd-entrypoint.sh
-        #       -e DOCKER_TLS_CERTDIR=/certs
-        #       -e DOCKER_HOST=unix:///var/run/docker.sock
       
         steps:
           - uses: actions/checkout@v4
@@ -48,14 +40,38 @@ jobs:
           - name: Unit testing
             run: npm run test:unit
           
-          # - name: Install Google Chrome
-          #   run: |
-          #     sudo apt-get update
-          #     sudo apt-get install -y google-chrome-stable
-
           - name: Build storybook
             run: npm run storybook:build
-            
-          ##- name: Screenshot testing
-          ##  run: npm run test:ui:ci
-            
+
+          - name: Run Loki against the static Storybook build
+            id: loki
+            shell: bash
+            run: |
+                exec > >(tee loki.log) 2>&1
+                docker version
+                test -s storybook-static/iframe.html
+                npm run test:ui -- --requireReference --reactUri=file:./storybook-static \
+                  --targetFilter='^chrome\.docker$' --verboseRenderer
+                for viewport in laptop iphone7; do
+                  count=$(find .loki/current -name "chrome_${viewport}_*.png" | wc -l)
+                  echo "chrome.$viewport: $count screenshots"
+                  test "$count" -gt 0
+                done
+
+          - name: Generate visual comparison report
+            if: failure() && steps.loki.outcome == 'failure' && hashFiles('.loki/difference/*.png') != ''
+            run: npm run test:ui:report
+
+          - name: Save Loki diagnostics
+            if: failure() && steps.loki.outcome == 'failure'
+            uses: actions/upload-artifact@v4
+            with:
+                name: loki-diagnostics
+                retention-days: 7
+                include-hidden-files: true
+                path: |
+                    loki.log
+                    .loki/report.*
+                    .loki/current/*.png
+                    .loki/difference/*.png
+                    .loki/reference/*.png
