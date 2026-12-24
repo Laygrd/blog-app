@@ -61,7 +61,7 @@ Both [Webpack](webpack.config.ts) and [Vite](vite.config.ts) use the same local 
 | `storybook:build` | Generates a static copy of the component catalog in `storybook-static/` for use in CI. |
 | `test:unit` | Runs unit and component tests in `jsdom` using [Jest](config/jest/jest.config.ts). Prints results to the terminal and writes `reports/unit/report.html`. |
 | `test:ui` | Requires Docker and the local Storybook server. Loki captures screenshots in Chrome at 1366 × 768 and with iPhone 7 emulation, then compares them with [reference images](.loki/reference/). |
-| `test:ui:ok` | Approves the latest Loki screenshots as the new reference images. This changes the baseline for subsequent comparisons. |
+| `test:ui:ok` | Runs `loki approve --diffOnly`. Only screenshots flagged in the latest comparison replace their reference images. A partial run leaves other references intact. |
 | `test:ui:ci` | Targets Chrome in Docker and requires a prebuilt `storybook-static/` directory and reference images. The script references a missing `loki.config.js` file. This step is disabled in [GitHub Actions](.github/workflows/main.yml). |
 | `test:ui:json` | The [report generator](scripts/generate-visual-json-report/generate-visual-json-report.js) reads `.loki/difference/` and writes the list of differences and image paths to `.loki/report.json`. |
 | `test:ui:html` | Uses `reg-cli` to turn an existing `.loki/report.json` into a visual comparison report at `.loki/report.html`. |

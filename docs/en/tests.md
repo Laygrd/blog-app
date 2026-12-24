@@ -82,14 +82,18 @@ The `test:ui` script runs Loki. To capture screenshots, Loki opens stories from 
 }
 ```
 
-Loki compares the current screenshots in `.loki/current/` with the [reference images](../../.loki/reference/). It saves images highlighting the differences in `.loki/difference/`. The [report generation script](../../scripts/generate-visual-json-report/generate-visual-json-report.js) uses the contents of this directory to list the differences.
+Both configurations use Chrome `118.0.5993.117`, pinned in `loki.chromeDockerImage`. Loki disables CSS animations and transitions during capture.
+
+Loki compares screenshots in `.loki/current/` with the [reference images](../../.loki/reference/). A `chromeTolerance` of `0.4` sets the Pixelmatch color difference threshold to `0.004` per pixel. With `includeAA: false`, Pixelmatch excludes pixels it identifies as anti-aliasing. A single remaining pixel above the threshold fails the test.
+
+Each `test:ui` run clears `.loki/current/` and `.loki/difference/`. Both the [report generator](../../scripts/generate-visual-json-report/generate-visual-json-report.js) and the approval command use the list of files in `.loki/difference/` from the latest run.
 
 | npm script | Result |
 | --- | --- |
 | `test:ui:json` | List of differences and image paths in `.loki/report.json` |
 | `test:ui:html` | HTML report at `.loki/report.html` generated from the JSON file |
 | `test:ui:report` | Both reports, generated in sequence |
-| `test:ui:ok` | Reference images updated from the latest test run |
+| `test:ui:ok` | `loki approve --diffOnly` copies only screenshots with differences from `.loki/current/` and preserves all other references |
 
 ## GitHub Actions
 

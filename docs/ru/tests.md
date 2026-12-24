@@ -82,14 +82,18 @@ test('readonly mode should toggle to edit mode', async () => {
 }
 ```
 
-Loki сравнивает текущие снимки из `.loki/current/` с [эталонами](../../.loki/reference/). Изображения с различиями сохраняются в `.loki/difference/`. [Скрипт подготовки отчёта](../../scripts/generate-visual-json-report/generate-visual-json-report.js) формирует список расхождений по содержимому этого каталога.
+Для обоих режимов в `loki.chromeDockerImage` закреплена версия Chrome `118.0.5993.117`. На время съёмки Loki отключает CSS-анимации и переходы.
+
+Loki сравнивает снимки из `.loki/current/` с [эталонами](../../.loki/reference/). Значение `chromeTolerance: 0.4` соответствует порогу цветового различия `0.004` в Pixelmatch. Порог применяется к каждому пикселю. При `includeAA: false` Pixelmatch исключает пиксели, которые распознал как сглаживание. Для провала теста достаточно одного оставшегося различия выше порога.
+
+При каждом запуске `test:ui` Loki очищает `.loki/current/` и `.loki/difference/`. [Генератор отчёта](../../scripts/generate-visual-json-report/generate-visual-json-report.js) и команда подтверждения используют список файлов в `.loki/difference/` за последний прогон.
 
 | Скрипт npm | Результат |
 | --- | --- |
 | `test:ui:json` | Список расхождений и пути к изображениям в `.loki/report.json` |
 | `test:ui:html` | HTML-отчёт `.loki/report.html` на основе JSON |
 | `test:ui:report` | Последовательное формирование обоих отчётов |
-| `test:ui:ok` | Обновление эталонных снимков по результатам последней проверки |
+| `test:ui:ok` | `loki approve --diffOnly` копирует из `.loki/current/` только снимки с расхождениями. Остальные эталоны сохраняются |
 
 ## GitHub Actions
 

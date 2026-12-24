@@ -59,7 +59,7 @@ Blog App — приложение на React и TypeScript для чтения �
 | `storybook:build` | Создаёт статическую версию каталога компонентов в `storybook-static/` для использования в CI. |
 | `test:unit` | Запускает модульные и компонентные тесты в среде `jsdom` с помощью [Jest](../../config/jest/jest.config.ts). Выводит результаты в терминал и сохраняет отчёт в `reports/unit/report.html`. |
 | `test:ui` | Требует запущенных Docker и локального сервера Storybook. Loki делает снимки в Chrome при разрешении 1366 × 768 и в режиме эмуляции iPhone 7, затем сравнивает их с [эталонами](../../.loki/reference/). |
-| `test:ui:ok` | Принимает снимки последнего запуска Loki за новые эталоны. При последующих проверках Loki сравнивает снимки с обновлёнными эталонами. |
+| `test:ui:ok` | Выполняет `loki approve --diffOnly`. Обновляет только эталоны, для которых последний прогон выявил расхождения. При частичном запуске остальные эталоны сохраняются. |
 | `test:ui:ci` | Рассчитан на Chrome в Docker, готовую сборку `storybook-static/` и эталонные снимки. Указанный в скрипте файл `loki.config.js` отсутствует. В [GitHub Actions](../../.github/workflows/main.yml) этот шаг отключён. |
 | `test:ui:json` | [Генератор отчёта](../../scripts/generate-visual-json-report/generate-visual-json-report.js) читает содержимое `.loki/difference/` и записывает список расхождений и пути к изображениям в `.loki/report.json`. |
 | `test:ui:html` | С помощью `reg-cli` формирует отчёт `.loki/report.html` для сравнения снимков на основе готового файла `.loki/report.json`. |

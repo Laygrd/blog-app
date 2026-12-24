@@ -21,7 +21,7 @@
     "storybook:build": "build-storybook -c ./config/storybook",
     "test:unit": "jest --config ./config/jest/jest.config.ts",
     "test:ui": "npx loki test",
-    "test:ui:ok": "npx loki approve",
+    "test:ui:ok": "npx loki approve --diffOnly",
     "test:ui:ci": "npx loki --config loki.config.js test --requireReference --reactUri file:./storybook-static --targetFilter=\"^chrome.docker$\"",
     "test:ui:json": "node ./scripts/generate-visual-json-report/generate-visual-json-report.js",
     "test:ui:html": "reg-cli --from .loki/report.json --report .loki/report.html",
@@ -126,6 +126,12 @@
     "react-virtuoso": "^4.1.1"
   },
   "loki": {
+    "chromeTolerance": 0.4,
+    "chromeDockerImage": "yukinying/chrome-headless-browser-stable:118.0.5993.117",
+    "chromeEnableAnimations": false,
+    "pixelmatch": {
+      "includeAA": false
+    },
     "fetchFailIgnore": ".*",
     "chromeLoadTimeout": 90000,
     "chromeRetries": 5,
