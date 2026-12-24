@@ -5,8 +5,6 @@ import JSLogo from '@/shared/assets/tests/JavaScript-logo.jpg';
 import AvatarDefault from '@/shared/assets/tests/avatar_default.jpg';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
 import { ContainerDecorator } from '@/shared/config/storybook/decorators/ContainerDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/shared/const/theme';
 
 
 export default {
@@ -71,16 +69,6 @@ Primary.decorators = [
     ContainerDecorator({ height: '1000px'})
 ];
 
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = { };
-PrimaryDark.decorators = [
-    StoreDecorator({
-        articlesPage: {entities: articles_entities, ids: articles_id, isLoading: false, view: ArticleListView.LIST}
-    }),
-    ContainerDecorator({ height: '1000px'}),
-    ThemeDecorator(Theme.DARK)
-];
-
 export const IsLoading = Template.bind({});
 IsLoading.args = { };
 IsLoading.decorators = [
@@ -88,14 +76,4 @@ IsLoading.decorators = [
         articlesPage: {entities: {}, ids: [], isLoading: true, view: ArticleListView.LIST}
     }),
     ContainerDecorator({ height: '1000px'})
-];
-
-export const IsLoadingDark = Template.bind({});
-IsLoadingDark.args = { };
-IsLoadingDark.decorators = [
-    StoreDecorator({
-        articlesPage: {entities: {}, ids: [], isLoading: true, view: ArticleListView.LIST}
-    }),
-    ContainerDecorator({ height: '1000px'}),
-    ThemeDecorator(Theme.DARK)
 ];

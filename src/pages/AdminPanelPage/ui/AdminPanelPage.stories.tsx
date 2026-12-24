@@ -1,7 +1,5 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/shared/const/theme';
 import AdminPanelPage from './AdminPanelPage';
 
 
@@ -18,7 +16,3 @@ const Template: ComponentStory<typeof AdminPanelPage> = (args) => <AdminPanelPag
 export const Primary = Template.bind({});
 Primary.args = {};
 Primary.decorators = [StoreDecorator({})];
-
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {};
-PrimaryDark.decorators = [StoreDecorator({}), ThemeDecorator(Theme.DARK)];

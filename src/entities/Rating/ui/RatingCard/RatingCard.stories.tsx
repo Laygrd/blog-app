@@ -1,6 +1,4 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/shared/const/theme';
 import { RatingCard } from './RatingCard';
 
 
@@ -18,18 +16,8 @@ export const Primary = Template.bind({});
 Primary.args = {};
 Primary.decorators = [];
 
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {};
-PrimaryDark.decorators = [ThemeDecorator(Theme.DARK)];
-
 export const WithTitle = Template.bind({});
 WithTitle.args = {
     title: 'Rate this component!'
 };
 WithTitle.decorators = [];
-
-export const WithTitleDark = Template.bind({});
-WithTitleDark.args = {
-    title: 'Rate this component!'
-};
-WithTitleDark.decorators = [ThemeDecorator(Theme.DARK)];

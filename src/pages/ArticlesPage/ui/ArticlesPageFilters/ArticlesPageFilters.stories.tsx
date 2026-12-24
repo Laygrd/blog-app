@@ -1,8 +1,6 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 import { Article, ArticleListView, ArticleSortField, ArticleType } from '@/entities/Article';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/shared/const/theme';
 import { ArticlesPageFilters } from './ArticlesPageFilters';
 
 
@@ -75,23 +73,3 @@ Primary.decorators = [StoreDecorator({
         order: 'asc'
     }
 })];
-
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {
-
-};
-PrimaryDark.decorators = [
-    StoreDecorator({
-        articlesPage: {
-            entities: articles_entities, 
-            ids: articles_id, 
-            isLoading: false, 
-            view: ArticleListView.TILE, 
-            type: ArticleType.ALL,
-            search: '',
-            sort: ArticleSortField.TITLE,
-            order: 'asc'
-        }
-    }),
-    ThemeDecorator(Theme.DARK)
-];

@@ -1,10 +1,8 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 import { type Article, ArticleListView } from '@/entities/Article';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 import AvatarDefault from '@/shared/assets/tests/avatar_default.jpg';
 import JSLogo from '@/shared/assets/tests/JavaScript-logo.jpg';
-import { Theme } from '@/shared/const/theme';
 import ArticlesPage from './ArticlesPage';
 
 
@@ -80,29 +78,5 @@ IsLoadingList.decorators = [StoreDecorator({
 export const IsLoadingTile = Template.bind({});
 IsLoadingTile.args = {};
 IsLoadingTile.decorators = [StoreDecorator({
-    articlesPage: {entities: {}, ids: [], isLoading: true, view: ArticleListView.TILE}
-})];
-
-export const PrimaryListDark = Template.bind({});
-PrimaryListDark.args = {};
-PrimaryListDark.decorators = [ThemeDecorator(Theme.DARK), StoreDecorator({
-    articlesPage: {entities: articles_entities, ids: articles_id, isLoading: false, view: ArticleListView.LIST}
-})];
-
-export const PrimaryTileDark = Template.bind({});
-PrimaryTileDark.args = {};
-PrimaryTileDark.decorators = [ThemeDecorator(Theme.DARK), StoreDecorator({
-    articlesPage: {entities: articles_entities, ids: articles_id, isLoading: false, view: ArticleListView.TILE}
-})];
-
-export const IsLoadingListDark = Template.bind({});
-IsLoadingListDark.args = {};
-IsLoadingListDark.decorators = [ThemeDecorator(Theme.DARK), StoreDecorator({
-    articlesPage: {entities: {}, ids: [], isLoading: true, view: ArticleListView.LIST}
-})];
-
-export const IsLoadingTileDark = Template.bind({});
-IsLoadingTileDark.args = {};
-IsLoadingTileDark.decorators = [ThemeDecorator(Theme.DARK), StoreDecorator({
     articlesPage: {entities: {}, ids: [], isLoading: true, view: ArticleListView.TILE}
 })];

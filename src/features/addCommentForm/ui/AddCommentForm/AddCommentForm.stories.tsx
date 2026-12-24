@@ -2,8 +2,6 @@ import { ComponentStory, ComponentMeta } from '@storybook/react';
 import { action } from '@storybook/addon-actions'
 
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/shared/const/theme';
 import AddCommentForm from './AddCommentForm';
 
 
@@ -25,15 +23,4 @@ Primary.decorators = [
     StoreDecorator({
         addCommentForm: {}
     })
-];
-
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {
-    onSendComment: action('onSendComment'),
-};
-PrimaryDark.decorators = [
-    StoreDecorator({
-        addCommentForm: {}
-    }),
-    ThemeDecorator(Theme.DARK)
 ];

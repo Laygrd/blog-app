@@ -1,8 +1,6 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 
-import { Theme } from '@/shared/const/theme';
 import { ListBoxTheme } from '@/shared/ui/Popups'
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 import { CountrySelect } from './CountrySelect';
 
 
@@ -20,18 +18,7 @@ export const Primary = Template.bind({});
 Primary.args = {
 };
 
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {
-};
-PrimaryDark.decorators = [ThemeDecorator(Theme.DARK)]
-
 export const Underline = Template.bind({});
 Underline.args = {
     theme: ListBoxTheme.UNDERLINE
 };
-
-export const UnderlineDark = Template.bind({});
-UnderlineDark.args = {
-    theme: ListBoxTheme.UNDERLINE
-};
-UnderlineDark.decorators = [ThemeDecorator(Theme.DARK)]

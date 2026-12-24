@@ -3,8 +3,6 @@ import { UserRole } from '@/entities/User/testing';
 
 import Avatar from '@/shared/assets/tests/avatar_default.jpg';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/shared/const/theme';
 import { AvatarDropdown } from './AvatarDropdown';
 
 
@@ -47,36 +45,3 @@ PrimaryUserRole.decorators = [StoreDecorator({
         }
     }
 })];
-
-export const DarkAdminRole = Template.bind({});
-DarkAdminRole.args = {};
-DarkAdminRole.decorators = [
-    StoreDecorator({
-        user: {
-            authData: {
-                id: '1',
-                username: 'admin',
-                roles: [UserRole.ADMIN],
-                avatarUrl: Avatar
-            }
-        }
-    }),
-    ThemeDecorator(Theme.DARK)
-];
-
-
-export const DarkUserRole = Template.bind({});
-DarkUserRole.args = {};
-DarkUserRole.decorators = [
-    StoreDecorator({
-        user: {
-            authData: {
-                id: '1',
-                username: 'admin',
-                roles: [UserRole.USER],
-                avatarUrl: Avatar
-            }
-        }
-    }),
-    ThemeDecorator(Theme.DARK)
-];

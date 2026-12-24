@@ -5,9 +5,7 @@ import type { Profile } from '@/entities/Profile/testing';
 import { Country } from '@/entities/Country/testing';
 import { Currency } from '@/entities/Currency/testing';
 
-import { Theme } from '@/shared/const/theme';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 import avatar from '@/shared/assets/tests/avatar_default.jpg';
 
 import ProfilePage from './ProfilePage';
@@ -48,19 +46,6 @@ Primary.decorators = [
     })
 ];
 
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {};
-PrimaryDark.decorators = [
-    StoreDecorator({
-        profile: {
-            form: profileData,
-            data: profileData,
-            readonly: true,
-        }
-    }), 
-    ThemeDecorator(Theme.DARK)
-];
-
 export const CanEdit = Template.bind({});
 CanEdit.args = {};
 CanEdit.decorators = [
@@ -74,20 +59,6 @@ CanEdit.decorators = [
     })
 ];
 
-export const CanEditDark = Template.bind({});
-CanEditDark.args = {};
-CanEditDark.decorators = [
-    StoreDecorator({
-        profile: {
-            form: profileData,
-            data: profileData,
-            readonly: true,
-        },
-        user: { authData: {id: '1'}}
-    }), 
-    ThemeDecorator(Theme.DARK)
-];
-
 export const Error = Template.bind({});
 Error.args = {};
 Error.decorators = [
@@ -99,18 +70,4 @@ Error.decorators = [
             validateErrors: [ValidateProfileDataError.INCORRECT_USER_DATA, ]
         }
     })
-];
-
-export const ErrorDark= Template.bind({});
-ErrorDark.args = {};
-ErrorDark.decorators = [
-    StoreDecorator({
-        profile: {
-            form: {...profileData, username: ''},
-            data: {...profileData, username: ''},
-            readonly: false,
-            validateErrors: [ValidateProfileDataError.INCORRECT_USER_DATA, ]
-        }
-    }), 
-    ThemeDecorator(Theme.DARK)
 ];

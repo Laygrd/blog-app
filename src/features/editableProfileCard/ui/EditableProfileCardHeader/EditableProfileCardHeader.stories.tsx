@@ -2,8 +2,6 @@ import { ComponentStory, ComponentMeta } from '@storybook/react';
 import { Country } from '@/entities/Country';
 import { Currency } from '@/entities/Currency';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/shared/const/theme';
 import { EditableProfileCardHeader } from './EditableProfileCardHeader';
 import type { ProfileSchema } from '../../model/types/EditableProfileCardSchema';
 
@@ -55,18 +53,6 @@ CanEdit.decorators = [
     })
 ]
 
-export const CanEditDark = Template.bind({});
-CanEditDark.args = {
-
-};
-CanEditDark.decorators = [
-    StoreDecorator({
-        profile: profile,
-        user: {authData: {id: '1'}}
-    }),
-    ThemeDecorator(Theme.DARK)
-]
-
 export const CantEdit = Template.bind({});
 CantEdit.args = {
 
@@ -76,16 +62,4 @@ CantEdit.decorators = [
         profile: profile,
         user: {authData: {id: '2'}}
     })
-]
-
-export const CantEditDark = Template.bind({});
-CantEditDark.args = {
-
-};
-CantEditDark.decorators = [
-    StoreDecorator({
-        profile: profile,
-        user: {authData: {id: '2'}}
-    }),
-    ThemeDecorator(Theme.DARK)
 ]

@@ -1,9 +1,7 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
-import { Theme } from '@/shared/const/theme';
 
 import JSLogo from '@/shared/assets/tests/JavaScript-logo.jpg';
 import AvatarDefault from '@/shared/assets/tests/avatar_default.jpg';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 
 import { ArticleListItem } from './ArticleListItem';
 import type { Article } from '../../model/types/Article';
@@ -55,14 +53,6 @@ PrimaryTile.args = {
 };
 PrimaryTile.decorators = [];
 
-export const DarkTile = Template.bind({});
-DarkTile.args = {
-    article: article,
-    view: ArticleListView.TILE,
-    isLoading: false
-};
-DarkTile.decorators = [ThemeDecorator(Theme.DARK)];
-
 export const PrimaryTileIsLoading = Template.bind({});
 PrimaryTileIsLoading.args = {
     article: article,
@@ -70,14 +60,6 @@ PrimaryTileIsLoading.args = {
     isLoading: true
 };
 PrimaryTileIsLoading.decorators = [];
-
-export const DarkTileIsLoading = Template.bind({});
-DarkTileIsLoading.args = {
-    article: article,
-    view: ArticleListView.TILE,
-    isLoading: true
-};
-DarkTileIsLoading.decorators = [ThemeDecorator(Theme.DARK)];
 
 export const PrimaryList = Template.bind({});
 PrimaryList.args = {
@@ -87,14 +69,6 @@ PrimaryList.args = {
 };
 PrimaryList.decorators = [];
 
-export const DarkList = Template.bind({});
-DarkList.args = {
-    article: article,
-    view: ArticleListView.LIST,
-    isLoading: false
-};
-DarkList.decorators = [ThemeDecorator(Theme.DARK)];
-
 export const PrimaryListIsLoading = Template.bind({});
 PrimaryListIsLoading.args = {
     article: article,
@@ -102,11 +76,3 @@ PrimaryListIsLoading.args = {
     isLoading: true
 };
 PrimaryListIsLoading.decorators = [];
-
-export const DarkListIsLoading = Template.bind({});
-DarkListIsLoading.args = {
-    article: article,
-    view: ArticleListView.LIST,
-    isLoading: true
-};
-DarkListIsLoading.decorators = [ThemeDecorator(Theme.DARK)];

@@ -13,7 +13,15 @@ export const parameters = {
             date: /Date$/,
         },
     },
-    layout: 'fullscreen'
+    layout: 'fullscreen',
+    themes: {
+        default: 'light',
+        list: [
+            { name: 'light', class: 'light', color: '#f8fafc' },
+            { name: 'dark', class: ['dark'], color: '#0f172a' },
+            { name: 'green', class: ['green'], color: '#005611' },
+        ],
+    }
 };
 
 addDecorator(SuspenseDecorator)

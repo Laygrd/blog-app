@@ -4,9 +4,7 @@ import { Article } from '@/entities/Article/testing';
 
 import JSLogo from '@/shared/assets/tests/JavaScript-logo.jpg';
 import AvatarDefault from '@/shared/assets/tests/avatar_default.jpg';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { Theme } from '@/shared/const/theme';
 import { ArticleRecommendationsList } from './ArticleRecommendationsList';
 
 
@@ -67,45 +65,10 @@ Primary.parameters = {
     ],
 };
 
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {};
-PrimaryDark.decorators = [StoreDecorator({}), ThemeDecorator(Theme.DARK)];
-PrimaryDark.parameters = {
-    mockData: [
-        {
-            url: `${__API__}/articles?_limit=3`,
-            method: 'GET',
-            status: 200,
-            response: [
-                {...article, id: '1'},
-                {...article, id: '2'},
-                {...article, id: '3'},
-            ],
-            
-        },
-    ],
-};
-
-
 export const IsLoading = Template.bind({});
 IsLoading.args = {};
 IsLoading.decorators = [StoreDecorator({})];
 IsLoading.parameters = {
-    mockData: [
-        {
-            url: `${__API__}/articles?_limit=3`,
-            method: 'GET',
-            status: 200,
-            delay: 9999999,
-            response: [],
-        },
-    ],
-};
-
-export const IsLoadingDark = Template.bind({});
-IsLoadingDark.args = {};
-IsLoadingDark.decorators = [StoreDecorator({}), ThemeDecorator(Theme.DARK)];
-IsLoadingDark.parameters = {
     mockData: [
         {
             url: `${__API__}/articles?_limit=3`,

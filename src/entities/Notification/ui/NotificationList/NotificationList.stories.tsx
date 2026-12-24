@@ -2,8 +2,6 @@ import withMock from 'storybook-addon-mock';
 import type { ComponentStory, ComponentMeta } from '@storybook/react';
 
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/shared/const/theme';
 import { NotificationList } from './NotificationList';
 import type { Notification } from '../../model/types/notification';
 
@@ -58,47 +56,6 @@ IsLoading.decorators = [
     StoreDecorator({})
 ];
 IsLoading.parameters = {
-    mockData: [
-        {
-            url: `${__API__}/notifications`,
-            method: 'GET',
-            status: 200,
-            delay: 99999999,
-            response: [],
-        },
-    ],
-};
-
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {};
-PrimaryDark.decorators = [
-    StoreDecorator({}),
-    ThemeDecorator(Theme.DARK)
-];
-PrimaryDark.parameters = {
-    mockData: [
-        {
-            url: `${__API__}/notifications`,
-            method: 'GET',
-            status: 200,
-            response: [
-                {...notification, id: '1'},
-                {...notification, id: '2'},
-                {...notification, id: '3'},
-                {...notification, id: '4'}
-            ],
-            
-        },
-    ],
-};
-
-export const IsLoadingDark = Template.bind({});
-IsLoadingDark.args = {};
-IsLoadingDark.decorators = [
-    StoreDecorator({}),
-    ThemeDecorator(Theme.DARK)
-];
-IsLoadingDark.parameters = {
     mockData: [
         {
             url: `${__API__}/notifications`,

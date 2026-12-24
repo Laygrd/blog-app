@@ -1,6 +1,4 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
-import { Theme } from '@/shared/const/theme';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 import { NotFoundPage } from './NotFoundPage';
 
 
@@ -17,7 +15,3 @@ const Template: ComponentStory<typeof NotFoundPage> = () => <NotFoundPage />;
 
 export const Primary = Template.bind({});
 Primary.args = {};
-
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {};
-PrimaryDark.decorators = [ThemeDecorator(Theme.DARK)];

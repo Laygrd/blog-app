@@ -1,8 +1,6 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 import AvatarDefault from '@/shared/assets/tests/avatar_default.jpg';
-import { Theme } from '@/shared/const/theme';
 import { ArticleDetailsComments } from './ArticleDetailsComments';
 
 
@@ -65,25 +63,9 @@ Primary.decorators = [
     StoreDecorator({ articleDetailsPage: { comments: comments}}),
 ];
 
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = { };
-PrimaryDark.decorators = [
-    // @ts-ignore
-    StoreDecorator({ articleDetailsPage: { comments: comments}}),
-    ThemeDecorator(Theme.DARK)
-];
-
 export const IsLoading = Template.bind({});
 IsLoading.args = { };
 IsLoading.decorators = [
     // @ts-ignore
     StoreDecorator({ articleDetailsPage: { comments: {...comments, isLoading: true}}}),
-];
-
-export const IsLoadingDark = Template.bind({});
-IsLoadingDark.args = { };
-IsLoadingDark.decorators = [
-    // @ts-ignore
-    StoreDecorator({ articleDetailsPage: { comments: {...comments, isLoading: true}}}),
-    ThemeDecorator(Theme.DARK)
 ];

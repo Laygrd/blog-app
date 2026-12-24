@@ -1,8 +1,7 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 import { Sidebar } from './Sidebar';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/shared/const/theme';
+
 
 export default {
     title: 'widgets/Sidebar',
@@ -30,24 +29,4 @@ PrimaryNotAuth.decorators = [
     StoreDecorator({
         user: {}
     })
-];
-
-export const PrimaryAuthDark = Template.bind({});
-PrimaryAuthDark.args = {};
-PrimaryAuthDark.decorators = [
-    StoreDecorator({
-        user: {
-            authData: {}
-        }
-    }),
-    ThemeDecorator(Theme.DARK)
-];
-
-export const PrimaryNotAuthDark = Template.bind({});
-PrimaryNotAuthDark.args = {};
-PrimaryNotAuthDark.decorators = [
-    StoreDecorator({
-        user: {}
-    }),
-    ThemeDecorator(Theme.DARK)
 ];

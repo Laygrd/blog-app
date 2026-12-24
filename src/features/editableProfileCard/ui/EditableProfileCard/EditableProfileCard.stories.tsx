@@ -2,9 +2,7 @@ import { ComponentStory, ComponentMeta } from '@storybook/react';
 
 import { Country } from '@/entities/Country';
 import { Currency } from '@/entities/Currency';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { Theme } from '@/shared/const/theme';
 import { EditableProfileCard } from './EditableProfileCard';
 import type { ProfileSchema } from '../../model/types/EditableProfileCardSchema';
 
@@ -54,18 +52,6 @@ Primary.decorators = [StoreDecorator({
     user: {authData: {id: '1'}}
 })]
 
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {
-
-};
-PrimaryDark.decorators = [
-    StoreDecorator({
-        profile: profile,
-        user: {authData: {id: '1'}}
-    }),
-    ThemeDecorator(Theme.DARK)
-]
-
 export const IsLoading = Template.bind({});
 IsLoading.args = {
 
@@ -74,15 +60,3 @@ IsLoading.decorators = [StoreDecorator({
     profile: {...profile, isLoading: true},
     user: {authData: {id: '1'}}
 })]
-
-export const IsLoadingDark = Template.bind({});
-IsLoadingDark.args = {
-
-};
-IsLoadingDark.decorators = [
-    StoreDecorator({
-        profile: {...profile, isLoading: true},
-        user: {authData: {id: '1'}}
-    }),
-    ThemeDecorator(Theme.DARK)
-]

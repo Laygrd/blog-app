@@ -2,8 +2,6 @@ import { ComponentStory, ComponentMeta } from '@storybook/react';
 
 import JSLogo from '@/shared/assets/tests/JavaScript-logo.jpg';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/shared/const/theme';
 
 import { ArticleDetails } from './ArticleDetails';
 import type { Article } from '../../model/types/Article';
@@ -71,22 +69,4 @@ PrimaryIsLoading.decorators = [
     StoreDecorator(
         {articleDetails: {isLoading: true}}
     )
-];
-
-export const Dark = Template.bind({});
-Dark.args = {};
-Dark.decorators = [
-    StoreDecorator(
-        {articleDetails: {data: data}}
-    ),
-    ThemeDecorator(Theme.DARK)
-];
-
-export const DarkIsLoading = Template.bind({});
-DarkIsLoading.args = {};
-DarkIsLoading.decorators = [
-    StoreDecorator(
-        {articleDetails: {isLoading: true}}
-    ),
-    ThemeDecorator(Theme.DARK)
 ];

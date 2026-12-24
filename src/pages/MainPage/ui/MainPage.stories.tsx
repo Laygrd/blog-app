@@ -1,7 +1,5 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { Theme } from '@/shared/const/theme';
 import MainPage from './MainPage';
 
 
@@ -19,7 +17,3 @@ const Template: ComponentStory<typeof MainPage> = () => <MainPage />;
 export const Primary = Template.bind({});
 Primary.args = {};
 Primary.decorators = [StoreDecorator({})]
-
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {};
-PrimaryDark.decorators = [StoreDecorator({}), ThemeDecorator(Theme.DARK)];

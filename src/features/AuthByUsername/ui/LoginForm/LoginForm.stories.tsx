@@ -1,8 +1,6 @@
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
 import { StoreDecorator } from '@/shared/config/storybook/decorators/StoreDecorator';
-import { Theme } from '@/shared/const/theme';
 import LoginForm from './LoginForm';
 
 
@@ -44,41 +42,3 @@ Pending.decorators = [StoreDecorator({
         isLoading: true,
     }
 })]
-
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {};
-PrimaryDark.decorators = [
-    ThemeDecorator(Theme.DARK),
-    StoreDecorator({ 
-        loginForm: {
-            username: 'user1',
-            password: 'password'
-        }
-    }),
-];
-
-export const ErrorDark = Template.bind({});
-ErrorDark.args = {};
-ErrorDark.decorators = [
-    ThemeDecorator(Theme.DARK),
-    StoreDecorator({ 
-        loginForm: {
-            username: 'user1',
-            password: 'password',
-            error: 'ERROR'
-        }
-    })
-]
-
-export const PendingDark = Template.bind({});
-PendingDark.args = {};
-PendingDark.decorators = [
-    ThemeDecorator(Theme.DARK),
-    StoreDecorator({ 
-        loginForm: {
-            username: 'user1',
-            password: 'password',
-            isLoading: true,
-        }
-    })
-];

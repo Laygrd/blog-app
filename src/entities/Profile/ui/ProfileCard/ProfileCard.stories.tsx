@@ -3,8 +3,6 @@ import { Country } from '@/entities/Country';
 import { Currency } from '@/entities/Currency';
 
 import avatar from '@/shared/assets/tests/avatar_default.jpg';
-import { ThemeDecorator } from '@/shared/config/storybook/decorators/ThemeDecorator';
-import { Theme } from '@/shared/const/theme';
 
 import type { Profile } from '../../model/types/ProfileSchema';
 import { ProfileCard } from './ProfileCard';
@@ -38,38 +36,14 @@ Primary.args = {
 };
 Primary.decorators = [];
 
-export const PrimaryDark = Template.bind({});
-PrimaryDark.args = {
-    formProfileData: profileData,
-};
-PrimaryDark.decorators = [
-    ThemeDecorator(Theme.DARK)
-];
-
 export const IsLoading = Template.bind({});
 IsLoading.args = {
     isLoading: true,
 };
 IsLoading.decorators = [];
 
-export const IsLoadingDark = Template.bind({});
-IsLoadingDark.args = {
-    isLoading: true,
-};
-IsLoadingDark.decorators = [
-    ThemeDecorator(Theme.DARK)
-];
-
 export const Error = Template.bind({});
 Error.args = {
     error: 'err',
 };
 Error.decorators = [];
-
-export const ErrorDark = Template.bind({});
-ErrorDark.args = {
-    error: 'err',
-};
-ErrorDark.decorators = [
-    ThemeDecorator(Theme.DARK)
-];
