@@ -54,13 +54,13 @@ export const ArticleSortSelector = (props: ArticleSortSelectorProps) => {
 
     return (
         <div className={classNames(cls.ArticleSortSelector, {}, [className])}>
-            <Select
+            <Select<ArticleSortField>
                 label={t('sortLabel')}
                 options={sortOptions}
                 value={sort}
                 onChange={onChangeSort}
             />
-            <Select
+            <Select<SortOrder>
                 label={t('orderLabel')}
                 options={orderOptions}
                 value={order}
