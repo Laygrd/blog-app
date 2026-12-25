@@ -5,7 +5,7 @@ import { getArticleDetailsData } from '@/entities/Article';
 import { AppLink } from '@/shared/ui/AppLink';
 import { classNames } from '@/shared/lib/classNames/classNames';
 import { Button, ButtonTheme } from '@/shared/ui/Button';
-import { RouterPaths } from '@/shared/const/router';
+import { getRouteArticleEdit, getRouteArticles } from '@/shared/const/router';
 
 import { getCanEditArticle } from '../../model/selectors/article/getCanEditArticle/getCanEditArticle';
 import cls from './ArticleDetailsPageHeader.module.scss';
@@ -22,11 +22,15 @@ export const ArticleDetailsPageHeader = (props: ArticleDetailsPageHeaderProps) =
     const canEdit = useSelector(getCanEditArticle);
     const article = useSelector(getArticleDetailsData);
 
+    if (!article) {
+        return null;
+    }
+
     return (
         <div className={classNames(cls.ArticleDetailsPageHeader, {}, [className])}>
             <AppLink
                 className={cls.backLink}
-                to={RouterPaths.articles}
+                to={getRouteArticles()}
             >   
                 <Button
                     className={cls.editBtn}
@@ -38,7 +42,7 @@ export const ArticleDetailsPageHeader = (props: ArticleDetailsPageHeaderProps) =
             { canEdit &&
                 <AppLink
                     className={cls.editLink}
-                    to={`${RouterPaths.articles}/${article?.id}/edit`}
+                    to={getRouteArticleEdit(article.id)}
                 >
                     <Button
                         theme={ButtonTheme.OUTLINE}

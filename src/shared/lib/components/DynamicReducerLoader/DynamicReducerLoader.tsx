@@ -4,6 +4,7 @@ import { useDispatch, useStore } from "react-redux";
 import { ReduxStoreWithManager, StateSchema, StateSchemaKey } from "@/app/providers/StoreProvider";
 
 
+// однозначное сопоставление типов для редюсера и его имени
 export type ReducersList = {
     [name in StateSchemaKey]?: Reducer<NonNullable<StateSchema[name]>>;
 }

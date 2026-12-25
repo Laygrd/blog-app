@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useSelector } from "react-redux";
 import { Navigate, useLocation } from "react-router-dom";
 import { getUserRoles, UserRole } from "@/entities/User";
-import { RouterPaths } from "@/shared/const/router";
+import { getRouteForbidden } from "@/shared/const/router";
 
 
 export interface RequireRolesProps {
@@ -25,7 +25,7 @@ function RequireRoles({ children, roles }: RequireRolesProps) {
     }, [roles, userRoles]);
 
     if (!hasRequiredRoles) {
-        return <Navigate to={RouterPaths.forbidden} state={{ from: location }} replace />;
+        return <Navigate to={getRouteForbidden()} state={{ from: location }} replace />;
     }
 
     return children;

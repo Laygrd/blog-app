@@ -8,7 +8,7 @@ import { Icon, IconTheme } from "@/shared/ui/Icon";
 import EyeIcon from '@/shared/assets/icons/eye-icon.svg';
 import { Skeleton } from "@/shared/ui/Skeleton";
 import { Avatar, AvatarTheme } from "@/shared/ui/Avatar";
-import { RouterPaths } from '@/shared/const/router';
+import { getRouteArticleDetails } from '@/shared/const/router';
 import { classNames } from "@/shared/lib/classNames/classNames";
 import { AppLink, AppLinkTheme } from "@/shared/ui/AppLink";
 
@@ -35,8 +35,6 @@ export const ArticleListItemList = (props: ArticleListItemListProps) => {
     } = props;
 
     const { t } = useTranslation();
-
-    const articleDetailsPath = `${RouterPaths.article_details}${article.id}`;
     
     if (isLoading) {
 
@@ -138,7 +136,7 @@ export const ArticleListItemList = (props: ArticleListItemListProps) => {
                     >
                         <AppLink
                             theme={AppLinkTheme.OUTLINE}
-                            to={articleDetailsPath} 
+                            to={getRouteArticleDetails(article.id)} 
                             target={target} 
                             onClick={onOpenCb}
                         >

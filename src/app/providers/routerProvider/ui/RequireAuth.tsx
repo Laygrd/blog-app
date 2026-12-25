@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import { Navigate, useLocation } from "react-router-dom";
 import { getUserAuthData } from "@/entities/User";
-import { RouterPaths } from "@/shared/const/router";
+import { getRouteMain } from "@/shared/const/router";
 
 
 function RequireAuth({ children }: { children: JSX.Element }) {
@@ -9,7 +9,7 @@ function RequireAuth({ children }: { children: JSX.Element }) {
     let location = useLocation();
 
     if (!auth) {
-        return <Navigate to={RouterPaths.main} state={{ from: location }} replace />;
+        return <Navigate to={getRouteMain()} state={{ from: location }} replace />;
     }
 
     return children;

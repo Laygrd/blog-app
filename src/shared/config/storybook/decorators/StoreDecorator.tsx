@@ -14,10 +14,10 @@ import { ReducersList } from "../../../lib/components/DynamicReducerLoader/Dynam
 const defaultAsyncReducers: ReducersList = {
     loginForm: loginReducer,
     profile: profileReducer,
-    articleDetails: articleDetailsReducer,
-    articleDetailsPage: articleDetailsPageReducer,
-    addCommentForm: addCommentFormReducer,
-    articlesPage: articlesPageReducer
+    articleDetails: articleDetailsReducer, // конкретная статья и состояния загрузки
+    articleDetailsPage: articleDetailsPageReducer, // рекомендации и комменты конкретной статьи
+    addCommentForm: addCommentFormReducer, // форма отправки комментария
+    articlesPage: articlesPageReducer // статьи в укороченном виде
 
 }
 

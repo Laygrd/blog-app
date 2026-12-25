@@ -6,7 +6,7 @@ import { getUserAuthData, getUserIsAdmin, getUserIsManager, userActions } from '
 import { Dropdown } from '@/shared/ui/Popups';
 import { classNames } from '@/shared/lib/classNames/classNames';
 import { Avatar, AvatarTheme } from '@/shared/ui/Avatar';
-import { RouterPaths } from '@/shared/const/router';
+import { getRouteAdmin, getRouteProfile } from '@/shared/const/router';
 import { useAppDispatch } from '@/shared/lib/hooks/useAppDispatch/useAppDispatch';
 
 
@@ -48,12 +48,12 @@ export const AvatarDropdown = (props: AvatarDropdownProps) => {
                 ...( isAdminPanelAvailable ? [
                     {
                         content: t('AvatarDropdown.admin'),
-                        href: RouterPaths.admin_panel
+                        href: getRouteAdmin()
                     }
                 ] : []),
                 {
                     content: t('AvatarDropdown.profile'),
-                    href: RouterPaths.profiles + authData.id
+                    href: getRouteProfile(authData.id)
                 },
                 {
                     content: t('AvatarDropdown.logout'),

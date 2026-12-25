@@ -6,7 +6,7 @@ import { HStack, VStack } from "@/shared/ui/Stack";
 import { AppLink } from "@/shared/ui/AppLink";
 import { Skeleton } from "@/shared/ui/Skeleton";
 import { Card } from "@/shared/ui/Card";
-import { RouterPaths } from '@/shared/const/router';
+import { getRouteArticleDetails } from '@/shared/const/router';
 import { classNames } from "@/shared/lib/classNames/classNames";
 
 import { Article  } from "../../../model/types/Article";
@@ -30,8 +30,6 @@ export const ArticleListItemTile = (props: ArticleListItemTileProps) => {
         onOpenCb,
         isLoading
     } = props;
-
-    const articleDetailsPath = `${RouterPaths.article_details}${article.id}`;
     
     if (isLoading) {
         return(
@@ -55,7 +53,7 @@ export const ArticleListItemTile = (props: ArticleListItemTileProps) => {
     return (
         <AppLink
             className={classNames(cls.ArticleListItem_tile, {}, [className])}
-            to={articleDetailsPath}
+            to={getRouteArticleDetails(article.id)}
             target={target}
             onClick={onOpenCb}
             role={'article'}

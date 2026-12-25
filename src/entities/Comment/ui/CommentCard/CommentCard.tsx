@@ -3,7 +3,7 @@ import { Avatar, AvatarTheme } from '@/shared/ui/Avatar';
 import { Text, TextSize } from '@/shared/ui/Text';
 import { AppLink } from '@/shared/ui/AppLink';
 import { HStack, VStack } from '@/shared/ui/Stack';
-import { RouterPaths } from '@/shared/const/router';
+import { getRouteProfile } from '@/shared/const/router';
 import { CommentCardSkeleton } from './CommentCardSkeleton';
 import type { Comment } from '../../model/types/comment';
 import cls from './CommentCard.module.scss';
@@ -26,6 +26,10 @@ export const CommentCard = (props: CommentCardProps) => {
         return ( <CommentCardSkeleton /> )
     }
 
+    if (!comment) {
+        return null;
+    }
+
     return (
         <VStack 
             className={classNames(cls.CommentCard, {}, [className])}
@@ -33,7 +37,7 @@ export const CommentCard = (props: CommentCardProps) => {
             max
         >
 
-            <AppLink to={`${RouterPaths.profiles}${comment?.user.id}`} >
+            <AppLink to={getRouteProfile(comment.user.id)} >
 
                 <HStack gap={'4'}>
                     <Avatar

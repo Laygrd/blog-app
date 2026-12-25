@@ -10,7 +10,18 @@ import { AdminPanelPage } from "@/pages/AdminPanelPage";
 import { ArticleEditPage } from "@/pages/ArticleEditPage";
 import { ArticleDetailsPage } from "@/pages/ArticleDetailsPage";
 import { UserRole } from "@/entities/User";
-import { AppRoutes, RouterPaths } from "@/shared/const/router";
+import {
+    AppRoutes,
+    getRouteAbout,
+    getRouteAdmin,
+    getRouteArticleCreate,
+    getRouteArticleDetails,
+    getRouteArticleEdit,
+    getRouteArticles,
+    getRouteForbidden,
+    getRouteMain,
+    getRouteProfile,
+} from "@/shared/const/router";
 
 
 export type AppRouteProps = RouteProps & {
@@ -20,50 +31,50 @@ export type AppRouteProps = RouteProps & {
 
 export const RouterConfig: Record<AppRoutes, AppRouteProps> = {
     [AppRoutes.MAIN]: {
-        path: RouterPaths.main,
+        path: getRouteMain(),
         element: <MainPage />,
     },
     [AppRoutes.ABOUT]: {
-        path: RouterPaths.about,
+        path: getRouteAbout(),
         element: <AboutPage />
     },
     [AppRoutes.PROFILES]: {
-        path: `${RouterPaths.profiles}:id`,
+        path: getRouteProfile(':id'),
         element: <ProfilePage />,
         authOnly: true,
     },
     [AppRoutes.ARTICLES]: {
-        path: RouterPaths.articles,
+        path: getRouteArticles(),
         element: <ArticlesPage />,
         authOnly: true,
     },
     [AppRoutes.ARTICLE_DETAILS]: {
-        path: `${RouterPaths.article_details}:id`,
+        path: getRouteArticleDetails(':id'),
         element: <ArticleDetailsPage/>,
         authOnly: true,
     },
     [AppRoutes.ARTICLES_EDIT]: {
-        path: `${RouterPaths.articles_edit}`,
+        path: getRouteArticleEdit(':id'),
         element: <ArticleEditPage />,
         authOnly: true,
     },
     [AppRoutes.ARTICLES_CREATE]: {
-        path: `${RouterPaths.articles_create}`,
+        path: getRouteArticleCreate(),
         element: <ArticleEditPage />,
         authOnly: true,
     },
     [AppRoutes.ADMIN_PANEL]: {
-        path: RouterPaths.admin_panel,
+        path: getRouteAdmin(),
         element: <AdminPanelPage />,
         authOnly: true,
         roles: [UserRole.ADMIN, UserRole.MANAGER],
     },
     [AppRoutes.FORBIDDEN]: {
-        path: RouterPaths.forbidden,
+        path: getRouteForbidden(),
         element: <ForbiddenPage />,
     },
     [AppRoutes.NOT_FOUND]: {
-        path: RouterPaths.not_found,
+        path: '*',
         element: <NotFoundPage />
     },
 };

@@ -12,7 +12,7 @@ import { useInitialEffect } from '@/shared/lib/hooks/useInitialEffect/useInitial
 import EyeIcon from '@/shared/assets/icons/eye-icon.svg';
 import CalendarIcon from '@/shared/assets/icons/calendar-icon.svg';
 import { AppLink } from '@/shared/ui/AppLink';
-import { RouterPaths } from '@/shared/const/router';
+import { getRouteProfile } from '@/shared/const/router';
 
 import { getArticleDetailsData } from '../../model/selectors/getArticleDetailsData/getArticleDetailsData';
 import { getArticleDetailsError } from '../../model/selectors/getArticleDetailsError/getArticleDetailsError';
@@ -28,6 +28,7 @@ import { fetchArticleById } from '../../model/services/fetchArticleById/fetchArt
 import { ArticleDetailsSkeleton } from './ArticleDetailsSkeleton';
 import cls from './ArticleDetails.module.scss';
 import { Icon, IconTheme } from '@/shared/ui/Icon';
+import { useNavigate } from 'react-router-dom';
 
 
 interface ArticleDetailsProps {
@@ -43,6 +44,7 @@ export const ArticleDetails = memo((props: ArticleDetailsProps) => {
     const { className, id } = props;
     const { t } = useTranslation('article_details')
     const dispatch = useAppDispatch();
+    const navigate = useNavigate();
 
     const isLoading = useSelector(getArticleDetailsIsLoading);
     const data = useSelector(getArticleDetailsData);
@@ -68,6 +70,7 @@ export const ArticleDetails = memo((props: ArticleDetailsProps) => {
 
     let content;
 
+
     if (isLoading) {
         content = ( <ArticleDetailsSkeleton />)
     } else if (error) {
@@ -90,7 +93,7 @@ export const ArticleDetails = memo((props: ArticleDetailsProps) => {
                 <VStack gap={'32'} max>
 
                     <VStack gap={'4'}>
-                        <AppLink to={`${RouterPaths.profiles}${data?.user.id}`} >
+                        <AppLink to={getRouteProfile(data?.user.id!)} >
                             <HStack>
                                 <Avatar
                                     size={24}

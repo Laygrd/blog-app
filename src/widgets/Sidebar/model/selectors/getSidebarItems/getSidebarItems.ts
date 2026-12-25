@@ -1,6 +1,6 @@
 import { createSelector } from "@reduxjs/toolkit";
 import { getUserAuthData } from "@/entities/User";
-import { RouterPaths } from '@/shared/const/router';
+import { getRouteAbout, getRouteArticles, getRouteMain, getRouteProfile } from '@/shared/const/router';
 import HomePageIcon from '@/shared/assets/icons/home-icon.svg';
 import AboutPageIcon from '@/shared/assets/icons/about-icon.svg';
 import ProfileIcon from '@/shared/assets/icons/profile-icon.svg';
@@ -13,25 +13,25 @@ export const getSidebarItems = createSelector(
     (userData) => {
         const sidebarItemsList: SidebarItemType[] = [
             {
-                path: RouterPaths.main,
+                path: getRouteMain(),
                 Icon: HomePageIcon,
                 text: 'Sidebar.main_page',
             },
             {
-                path: RouterPaths.about,
+                path: getRouteAbout(),
                 Icon: AboutPageIcon,
                 text: 'Sidebar.about_page',
             },
         ]
         if (userData) {
             sidebarItemsList.push({
-                path: `${RouterPaths.profiles}${userData.id}`,
+                path: getRouteProfile(userData.id),
                 Icon: ProfileIcon,
                 text: 'Sidebar.profile_page',
                 authOnly: true,
             },
             {
-                path: RouterPaths.articles,
+                path: getRouteArticles(),
                 Icon: ArticlesIcon,
                 text: 'Sidebar.articles_page',
                 authOnly: true,
